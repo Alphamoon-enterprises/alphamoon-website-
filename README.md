@@ -1,20 +1,19 @@
-# Alpha Moon Enterprises — Website v2
+# Alpha Moon Enterprises — Website
 
-Responsive single-page website for Alpha Moon Enterprises, positioned as an integrated enterprise solutions hub for founders.
+This repository is the home of the official Alpha Moon Enterprises website.
 
-## Files
-- index.html — page structure and content
-- styles.css — responsive design system
-- script.js — mobile navigation and WhatsApp enquiry form
-- assets/alphamoon-logo.webp — exact crop of the supplied Alpha Moon plaque artwork
+## Project status
 
-## Contact
-- WhatsApp: https://wa.me/919143374502
-- Email: alphamoonenterprises@gmail.com
-- Instagram: https://www.instagram.com/alphamoon.tales/
-- Location: https://maps.app.goo.gl/zASLhBAy6Pb8XYC48
+**Stage:** Planning and discovery
 
-## Deploy
-Static HTML/CSS/JS. Cloudflare Pages: Framework preset None; leave build command blank; output directory `/` or `.` depending on deployment flow. For the existing manually deployed static Worker, upload the contents of this folder (not the parent folder) as static assets.
+The website will be rebuilt from a clean starting point. Its purpose, audience, content, structure, visual direction, features, assets, and deployment approach will be discussed and agreed before implementation.
 
-The enquiry form opens WhatsApp with a pre-filled message for the visitor to review and send. Google Fonts and selected Unsplash photos are externally hosted.
+## Working approach
+
+1. Agree on the website's goals and audience.
+2. Define the content and page structure.
+3. Agree on the visual direction and brand assets.
+4. Review and approve the design before development.
+5. Build, test, and publish the website.
+
+No website implementation files are included yet.
