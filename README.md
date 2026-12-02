@@ -27,7 +27,7 @@ The contact form opens WhatsApp with the visitor's enquiry pre-filled. The visit
 - `index.html` — page structure and content
 - `styles.css` — responsive visual design
 - `script.js` — mobile navigation and WhatsApp enquiry form
-- `assets/alphamoon-baige-logo.png` — Alpha Moon logo artwork
+- `assets/alphamoon-baige-logo.png` — original supplied Alpha Moon logo artwork (used directly in the header and footer)
 
 ## Deployment
 Designed for GitHub Pages from the repository's `main` branch.
