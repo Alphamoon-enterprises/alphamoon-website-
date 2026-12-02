@@ -1,19 +1,33 @@
-# Alpha Moon Enterprises — Website
+# Alpha Moon Enterprises — Official Website
 
-This repository is the home of the official Alpha Moon Enterprises website.
+A clean, responsive website for Alpha Moon Enterprises.
 
-## Project status
+## Brand direction
+- Preserve the supplied Alpha Moon logo artwork.
+- Use the logo's warm cream background across the header and footer.
+- Minimal editorial layout with warm neutrals, charcoal typography and restrained accents.
 
-**Stage:** Planning and discovery
+## Website sections
+- Home / introduction
+- About Alpha Moon Enterprises
+- Six core service categories
+- Entrepreneur-focused call to action
+- Our approach
+- Contact form, business details and Google Maps embed
 
-The website will be rebuilt from a clean starting point. Its purpose, audience, content, structure, visual direction, features, assets, and deployment approach will be discussed and agreed before implementation.
+## Contact
+**Address:** 36/1095, 3rd Floor Rich Mount Building, Pala Road, Thodupuzha, Idukki - 686 585, Kerala, India  
+**Email:** hello@alphamoon.in  
+**WhatsApp:** +91 91433 74502
 
-## Working approach
+## Enquiry form
+The contact form opens WhatsApp with the visitor's enquiry pre-filled. The visitor reviews and sends the message manually. No enquiry data is stored by this static website.
 
-1. Agree on the website's goals and audience.
-2. Define the content and page structure.
-3. Agree on the visual direction and brand assets.
-4. Review and approve the design before development.
-5. Build, test, and publish the website.
+## Files
+- `index.html` — page structure and content
+- `styles.css` — responsive visual design
+- `script.js` — mobile navigation and WhatsApp enquiry form
+- `assets/alphamoon-logo.webp` — Alpha Moon logo artwork
 
-No website implementation files are included yet.
+## Deployment
+Designed for GitHub Pages from the repository's `main` branch.
