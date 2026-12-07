@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 478 622" role="img" aria-labelledby="title">
+<title id="title">Parrot 2 logo</title>
+<rect width="478" height="622" fill="#f8f5ec"/>
+<path d="M25 310V222C25 112 145 22 311 22v288H25Z" fill="#70d1d2"/>
+<path d="M311 22h0c79 0 144 65 144 144s-65 144-144 144V22Z" fill="#102f4d"/>
+<path d="M311 22c-78 0-142 64-142 144s64 144 142 144V22Z" fill="#f8f5ec"/>
+<circle cx="254" cy="117" r="35" fill="#102f4d"/>
+<path d="M25 310h286c0 159-127 288-286 288V310Z" fill="#12b5bd"/>
+</svg>
