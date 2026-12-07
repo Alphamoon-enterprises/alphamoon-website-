@@ -1,0 +1,82 @@
+/* Paperly product page — salt-and-pepper minimalism */
+.paperly-page{background:#f7f7f5;color:#20211f}
+.paperly-page h1,.paperly-page h2,.paperly-page h3{font-family:"Inter","DM Sans",Arial,sans-serif;letter-spacing:-.055em}
+.paperly-page h1 em,.paperly-page h2 em{font-style:normal;color:#777a75;font-weight:400}
+.paperly-page .site-header{background:#f7f7f5;border-bottom-color:#e4e4df}
+.paperly-page .main-nav a:not(.nav-cta){color:#5f625e}
+.paperly-page .nav-cta{background:#20211f;color:#f7f7f5}
+.paperly-hero{padding:78px 0 94px;display:grid;grid-template-columns:.95fr 1.05fr;gap:7%;align-items:center}
+.paperly-wordmark{display:flex;align-items:center;gap:10px;margin:34px 0 24px;font:700 19px "Inter",sans-serif;letter-spacing:-.06em}
+.paperly-mark{width:30px;height:30px;display:grid;place-items:center;background:#20211f;color:#f7f7f5;font:700 19px "Inter",sans-serif;border-radius:8px}
+.paperly-hero h1{font-size:clamp(46px,5.4vw,72px);line-height:1.02;margin:0 0 24px}
+.paperly-intro{max-width:470px;color:#666a65;font-size:15px;line-height:1.9}
+.paperly-status{display:flex;align-items:center;gap:9px;margin:28px 0 0;color:#777b75;font-size:10px}
+.paperly-status span{width:7px;height:7px;border-radius:50%;background:#8c9189}
+.paperly-visual{height:500px;position:relative;display:grid;place-items:center;background:#efefeb;overflow:hidden}
+.paperly-visual:before,.paperly-visual:after{content:"";position:absolute;border:1px solid #d7d8d2;border-radius:50%;width:430px;height:430px}
+.paperly-visual:after{width:540px;height:540px}
+.paper-sheet{position:relative;z-index:2;width:260px;height:365px;background:#fff;border:1px solid #e4e4df;box-shadow:0 24px 60px #20211f18;padding:22px 21px;color:#343633;transform:rotate(-3deg)}
+.sheet-top{display:flex;justify-content:space-between;align-items:center;font-size:6px;letter-spacing:.12em;color:#898d86}
+.sheet-brand{display:flex;align-items:center;gap:5px;font-size:9px;font-weight:700;letter-spacing:-.04em;color:#30322f}
+.sheet-brand b{width:15px;height:15px;display:grid;place-items:center;background:#252724;color:#fff;border-radius:4px;font-size:10px}
+.sheet-title-lines{margin:35px 0 25px}
+.sheet-title-lines i{display:block;height:7px;background:#30322f;width:78%;margin-bottom:7px}
+.sheet-title-lines i+i{width:53%;height:5px;background:#aeb1aa}
+.sheet-meta{display:flex;justify-content:space-between;font-size:6px;letter-spacing:.1em;color:#969a92;border-bottom:1px solid #e8e9e4;padding-bottom:8px}
+.sheet-paragraph{padding:16px 0}
+.sheet-paragraph i,.sheet-highlight i{display:block;height:3px;background:#e0e2dc;margin:0 0 7px;width:100%}
+.sheet-paragraph i:nth-child(2){width:91%}.sheet-paragraph i:nth-child(3){width:96%}.sheet-paragraph i:nth-child(4){width:72%}.sheet-paragraph i:nth-child(5){width:88%}
+.sheet-highlight{background:#f0f1ed;border-left:2px solid #777d73;padding:10px;margin:3px 0}
+.sheet-highlight span{display:block;font-size:5px;letter-spacing:.13em;color:#858a82;margin-bottom:8px}
+.sheet-highlight i{height:3px;background:#cdd0c8;margin-bottom:5px}
+.sheet-highlight i:last-child{width:70%;margin:0}
+.sheet-paragraph.short{padding-top:12px}
+.sheet-paragraph.short i:nth-child(2){width:80%}.sheet-paragraph.short i:nth-child(3){width:65%}
+.sheet-footer{position:absolute;bottom:17px;left:21px;right:21px;border-top:1px solid #e8e9e4;padding-top:8px;display:flex;justify-content:space-between;font-size:5px;letter-spacing:.12em;color:#9a9e96}
+.paper-stack{position:absolute;z-index:1;width:230px;height:325px;background:#e2e3dd;border:1px solid #d4d6ce;transform:translate(28px,13px) rotate(5deg);padding:22px}
+.stack-back{background:#e4e5df}
+.stack-label{font-size:6px;letter-spacing:.12em;color:#8a8e86}
+.stack-back i{display:block;height:4px;background:#d0d2ca;margin-top:35px;width:75%}
+.stack-back i+i{margin-top:10px;width:88%}.stack-back i+i+i{width:62%}
+.tool-float{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;padding:12px 14px;background:#fff;border:1px solid #e4e5df;box-shadow:0 12px 30px #20211f12}
+.tool-search{top:100px;right:8px}.tool-ocr{bottom:94px;left:4px}
+.tool-icon{width:30px;height:30px;display:grid;place-items:center;background:#f0f1ed;color:#3e433d;font-size:17px}
+.tool-float b,.tool-float small{display:block}.tool-float b{font-size:9px;font-weight:600}.tool-float small{font-size:7px;color:#858a82;margin-top:3px}
+.visual-note{position:absolute;bottom:14px;right:16px;z-index:3;font-size:7px;letter-spacing:.06em;color:#898d85}
+.paperly-statement{background:#20211f;color:#f7f7f5;padding:88px 0}
+.statement-inner h2{font-size:clamp(38px,5vw,62px);line-height:1.08;margin:23px 0}
+.statement-inner h2 em{color:#b9bdb5}
+.statement-inner>p:last-child{max-width:620px;color:#c4c7c0;line-height:1.9}
+.paperly-capabilities{padding:100px 0 108px}
+.capability-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #dedfda;border-left:1px solid #dedfda}
+.capability-card{min-height:245px;padding:24px 25px 27px;border-right:1px solid #dedfda;border-bottom:1px solid #dedfda;display:flex;flex-direction:column;align-items:flex-start}
+.cap-number{font-size:8px;letter-spacing:.15em;color:#8c9189;font-weight:700}
+.cap-symbol{font-size:31px;line-height:1;margin:23px 0 14px;color:#686e66}
+.capability-card h3{font-size:20px;font-weight:600;letter-spacing:-.04em;margin:0 0 9px}
+.capability-card p{font-size:11px;line-height:1.85;color:#6d716b;margin:0 0 18px;max-width:330px}
+.cap-state{margin-top:auto;font-size:8px;letter-spacing:.06em;padding:5px 8px;border:1px solid #d9dbd4;color:#666d63}
+.state-live{background:#f0f1ed}.state-planned{background:transparent;color:#888c84;border-style:dashed}
+.capability-footnote{font-size:9px;color:#858a82;margin:17px 0 0}
+.paperly-how{background:#eeefeb;padding:94px 0}
+.how-layout{display:grid;grid-template-columns:.85fr 1fr;gap:13%}
+.how-layout h2{font-size:clamp(42px,5vw,64px);line-height:1.08;margin-top:24px}
+.how-steps article{display:grid;grid-template-columns:38px 1fr;gap:17px;padding:19px 0;border-bottom:1px solid #d7d9d2}
+.how-steps article:first-child{border-top:1px solid #d7d9d2}
+.how-steps article>span{font-size:9px;letter-spacing:.1em;color:#8b9088;padding-top:4px}
+.how-steps h3{font-size:15px;font-weight:600;letter-spacing:-.03em;margin:0 0 5px}
+.how-steps p{font-size:11px;color:#6e736c;line-height:1.8;margin:0}
+.paperly-privacy{background:#e3e5df;padding:90px 0}
+.privacy-layout{display:grid;grid-template-columns:.85fr 1fr;gap:13%}
+.privacy-layout h2{font-size:clamp(42px,5vw,64px);margin-top:23px}
+.privacy-copy p{font-size:12px;line-height:1.9;color:#656b63}
+.privacy-copy .privacy-lead{font-size:20px;line-height:1.5;color:#292d28;letter-spacing:-.03em;margin-top:0}
+.paperly-limitations{padding:88px 0 96px}
+.limitations-grid{display:grid;grid-template-columns:1fr .85fr;gap:12%;padding-top:48px}
+.limitations-grid h2{font-size:clamp(39px,4.8vw,60px)}
+.limitations-grid p{font-size:12px;line-height:1.9;color:#6d716b;margin:0 0 16px}
+.paperly-status-section{background:#20211f;color:#f7f7f5;padding:88px 0}
+.paperly-status-section h2{font-size:clamp(42px,5vw,65px);margin:22px 0}
+.paperly-status-section h2 em{color:#b9bdb5}
+.paperly-status-section .status-inner>p:not(.eyebrow){max-width:650px;color:#c4c7c0;line-height:1.9;margin:0 0 28px}
+@media(max-width:900px){.paperly-hero{grid-template-columns:1fr 1fr;gap:5%}.paperly-visual{height:420px}.capability-grid{grid-template-columns:repeat(2,1fr)}.how-layout,.privacy-layout{gap:7%}}
+@media(max-width:650px){.paperly-hero{grid-template-columns:1fr;padding:48px 0 65px;gap:34px}.paperly-hero h1{font-size:clamp(43px,11vw,58px)}.paperly-visual{height:350px}.paper-sheet{transform:scale(.88) rotate(-3deg)}.paper-stack{transform:translate(23px,11px) rotate(5deg) scale(.88)}.tool-search{top:58px;right:4px}.tool-ocr{bottom:56px;left:0}.paperly-statement{padding:65px 0}.statement-inner h2{font-size:40px}.paperly-capabilities{padding:70px 0}.capability-grid{grid-template-columns:1fr}.capability-card{min-height:0;padding:22px}.cap-symbol{margin:17px 0 10px}.paperly-how,.paperly-privacy{padding:68px 0}.how-layout,.privacy-layout,.limitations-grid{grid-template-columns:1fr;gap:28px}.how-layout h2,.privacy-layout h2{font-size:46px}.limitations-grid{padding-top:32px}.limitations-grid h2{font-size:43px}.paperly-limitations{padding:68px 0}.paperly-status-section{padding:68px 0}.paperly-status-section h2{font-size:46px}}
