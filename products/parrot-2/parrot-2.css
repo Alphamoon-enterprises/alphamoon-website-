@@ -1,5 +1,6 @@
 /* Parrot 2 product page — inherits the Alphamoon corporate design system */
 .parrot-page{background:#fbf8f2}
+.parrot-page h1,.parrot-page h2,.parrot-page h3,.parrot-wordmark{font-family:'Exo 2',sans-serif}
 .parrot-hero{padding:76px 0 88px;display:grid;grid-template-columns:.9fr 1.1fr;gap:7%;align-items:center}
 .parrot-wordmark{font:800 21px var(--display);letter-spacing:-.08em;margin:35px 0 22px;color:#25231f}
 .parrot-wordmark span{color:#a17e5c}.parrot-wordmark i{font:600 9px var(--sans);vertical-align:top;margin-left:4px}
@@ -7,13 +8,13 @@
 .parrot-intro{max-width:480px;color:#625d55;font-size:15px;line-height:1.9}
 .availability{display:flex;align-items:center;gap:9px;margin:30px 0 0;color:#83796c;font-size:10px;line-height:1.6}
 .availability span{width:7px;height:7px;border-radius:50%;background:#b28a56;flex:0 0 7px}
-.parrot-hero-art{height:490px;position:relative;overflow:hidden;background:#e8e0d6;display:grid;place-items:center;color:#29251f}
+.parrot-hero-art{height:490px;position:relative;overflow:hidden;background:#f8f5ec;display:grid;place-items:center;color:#29251f}
+.parrot-logo{display:block;width:auto;height:min(78%,390px);max-width:72%;object-fit:contain;position:relative;z-index:1}
 .parrot-hero-art:before{content:"";position:absolute;width:340px;height:340px;border:1px solid #8d7862;border-radius:50%;opacity:.28}
 .parrot-hero-art:after{content:"";position:absolute;width:470px;height:470px;border:1px solid #8d7862;border-radius:50%;opacity:.18}
 .orbit{position:absolute;border:1px solid #8d7862;border-radius:50%;transform:rotate(-28deg)}
 .orbit-one{width:560px;height:180px}.orbit-two{width:560px;height:180px;transform:rotate(28deg)}
-.parrot-monogram{font:800 clamp(110px,17vw,190px)/1 var(--display);letter-spacing:-.13em;position:relative;z-index:1}
-.parrot-monogram span{color:#a17e5c}
+
 .art-caption{position:absolute;left:25px;bottom:23px;display:flex;flex-direction:column;font-size:8px;letter-spacing:.16em;line-height:2}
 .art-index{position:absolute;right:25px;bottom:23px;font-size:8px;letter-spacing:.14em;color:#776b5d}
 .parrot-statement{background:#211e19;color:#fff;padding:85px 0}
@@ -45,4 +46,4 @@
 .status-inner h2 em{color:#d8c3a7}
 .status-inner>p:not(.eyebrow){max-width:650px;color:#ded8cf;line-height:1.9;margin:0 0 28px}
 @media(max-width:900px){.parrot-hero{grid-template-columns:1fr 1fr;gap:5%}.parrot-hero-art{height:420px}.parrot-feature-grid{grid-template-columns:repeat(2,1fr)}.security-layout{gap:7%}}
-@media(max-width:650px){.parrot-hero{grid-template-columns:1fr;padding:48px 0 65px;gap:35px}.parrot-wordmark{margin:25px 0 18px}.parrot-hero h1{font-size:clamp(49px,13vw,66px)}.parrot-hero-art{height:330px}.parrot-monogram{font-size:145px}.parrot-statement{padding:65px 0}.parrot-statement-inner h2{font-size:43px}.parrot-features,.parrot-controls{padding:70px 0}.parrot-feature-grid{grid-template-columns:1fr}.parrot-feature{min-height:0;padding:22px}.feature-symbol{margin:17px 0 10px}.parrot-security{padding:70px 0}.security-layout,.controls-grid{grid-template-columns:1fr;gap:25px}.security-layout h2,.controls-grid h2,.status-inner h2{font-size:48px}.security-points{grid-template-columns:1fr;gap:13px}.security-points div{display:grid;grid-template-columns:1fr 1fr;align-items:center}.controls-grid{padding-top:35px}.parrot-status{padding:68px 0}}
+@media(max-width:650px){.parrot-hero{grid-template-columns:1fr;padding:48px 0 65px;gap:35px}.parrot-wordmark{margin:25px 0 18px}.parrot-hero h1{font-size:clamp(49px,13vw,66px)}.parrot-hero-art{height:330px}.parrot-logo{height:78%;max-width:68%}.parrot-statement{padding:65px 0}.parrot-statement-inner h2{font-size:43px}.parrot-features,.parrot-controls{padding:70px 0}.parrot-feature-grid{grid-template-columns:1fr}.parrot-feature{min-height:0;padding:22px}.feature-symbol{margin:17px 0 10px}.parrot-security{padding:70px 0}.security-layout,.controls-grid{grid-template-columns:1fr;gap:25px}.security-layout h2,.controls-grid h2,.status-inner h2{font-size:48px}.security-points{grid-template-columns:1fr;gap:13px}.security-points div{display:grid;grid-template-columns:1fr 1fr;align-items:center}.controls-grid{padding-top:35px}.parrot-status{padding:68px 0}}
