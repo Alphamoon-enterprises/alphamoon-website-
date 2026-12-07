@@ -28,3 +28,8 @@
 @media(max-width:390px){.product-grid{grid-template-columns:1fr}.product-art{height:165px}}
 
 .footer-main{grid-template-columns:220px minmax(220px,1fr) auto auto}.footer-nav{display:flex;flex-direction:column;gap:8px;font-size:10px;color:#665c51}.footer-nav a:hover{text-decoration:underline}.footer-main .back-top{white-space:nowrap}@media(max-width:900px){.footer-main{grid-template-columns:190px 1fr auto}.footer-nav{grid-column:2;grid-row:2;flex-direction:row;flex-wrap:wrap;gap:14px}.footer-main .back-top{grid-column:3;grid-row:1}}@media(max-width:650px){.footer-main{grid-template-columns:1fr;gap:15px}.footer-nav{grid-column:auto;grid-row:auto;flex-direction:row;flex-wrap:wrap;gap:15px}.footer-main .back-top{grid-column:auto;grid-row:auto}}
+/* Product-card link treatment */
+.product-card-title{display:block;font:27px/1.1 var(--serif);font-weight:400;margin:14px 0 8px}
+.product-card-description{display:block;font-size:12px;line-height:1.8;color:#6e685f}
+.product-card-link{display:inline-block;margin-top:15px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#806b55}
+.product-card:hover .product-card-link{text-decoration:underline}
