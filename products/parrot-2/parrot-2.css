@@ -1,6 +1,7 @@
 /* Parrot 2 product page — inherits the Alphamoon corporate design system */
 .parrot-page{background:#fbf8f2}
 .parrot-page h1,.parrot-page h2,.parrot-page h3,.parrot-wordmark{font-family:'Exo 2',sans-serif}
+.parrot-page em{font-style:normal}
 .parrot-hero{padding:76px 0 88px;display:grid;grid-template-columns:.9fr 1.1fr;gap:7%;align-items:center}
 .parrot-wordmark{font:800 21px var(--display);letter-spacing:-.08em;margin:35px 0 22px;color:#25231f}
 .parrot-wordmark span{color:#a17e5c}.parrot-wordmark i{font:600 9px var(--sans);vertical-align:top;margin-left:4px}
