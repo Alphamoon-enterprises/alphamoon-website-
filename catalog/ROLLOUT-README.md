@@ -1,25 +1,39 @@
-# Catalogue rollout package
+# Catalogue rollout — status and release gates
 
-This branch contains the 14-item draft catalogue feed, the item-to-image map, rollout notes, and all 14 individual PNG artwork files under `catalog/images/`.
+## Current repository state
 
-## Artwork
+- Working branch: `catalogue-feed-draft`
+- Pull request: #12 — remains open and draft
+- Catalogue items: 14
+- Artwork: 14 individual PNGs committed under `catalog/images/`
+- Image map: `image-map.csv`
+- Feed: `alphamoon-meta-catalogue-draft.csv`
+- Feed image links: mapped to the matching raw GitHub image URLs on this branch
+- Main branch: unchanged by this rollout work
 
-- `AM-SRV-01.png` through `AM-SRV-06.png`
-- `AM-PRD-01.png` through `AM-PRD-04.png`
-- `AM-DIG-01.png` through `AM-DIG-04.png`
+## Item groups
 
-The 14 PNGs are crops from the supplied editorial collage. The CSV's `image_link` fields now point to their raw GitHub URLs on this branch.
+- Core services: AM-SRV-01 through AM-SRV-06
+- Starter packages: AM-PRD-01 through AM-PRD-04
+- Digital products: AM-DIG-01 through AM-DIG-04
 
-## Meta import gate
+## Work completed
 
-The 14 offers are quote-based and their CSV price fields are intentionally blank. Do not substitute zero or a nominal amount. Confirm a Meta-supported service catalogue/feed route and the category taxonomy before importing. Commerce Manager import and WhatsApp connection have not been completed.
+1. Confirmed all 14 artwork files exist in the branch.
+2. Confirmed the feed has 14 item IDs and matching image URL paths.
+3. Confirmed the image map lists the same 14 item IDs and filenames.
+4. Kept all prices blank rather than inventing commercial pricing.
+5. Kept the branch and pull request separate from `main`.
 
-## Release sequence
+## Remaining blockers before Meta import
 
-1. Verify all 14 raw image URLs return successfully.
-2. Resolve Meta price and category validation.
-3. Import the validated feed into Commerce Manager.
-4. Connect the approved catalogue to WhatsApp Business.
-5. Merge to `main` only after the feed is accepted and the image URLs are live.
+1. Obtain real prices where Meta requires them. All 14 price cells are currently blank. Do not use zero as a placeholder.
+2. Decide whether to maintain separate Commerce Manager catalogues for professional services and digital products/apps/software. Meta's catalogue setup distinguishes these item types.
+3. Map the items to valid categories for the chosen catalogue type using Commerce Manager's field mapping and diagnostics.
+4. Open every destination URL in a browser and verify that it loads, matches the item and has a clear enquiry or product action.
+5. In Commerce Manager, confirm business eligibility, country availability, item approval and WhatsApp catalogue availability.
+6. Import the validated feed, review item diagnostics, and only then connect the approved catalogue to WhatsApp Business.
 
-The pull request must remain unmerged until the release gates are complete.
+## Release boundary
+
+No Commerce Manager import, WhatsApp connection, PR merge or production deployment is represented as completed by this repository update. Keep PR #12 open and unmerged until the owner approves the validated release.
