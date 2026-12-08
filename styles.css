@@ -8,6 +8,15 @@
 .product-art:after{content:"";position:absolute;width:190px;height:190px;border:1px solid currentColor;border-radius:50%;opacity:.13;right:-68px;top:-75px}
 .product-mark{font:700 clamp(27px,3vw,42px) var(--display);letter-spacing:-.07em;position:relative;z-index:1}
 .product-mark span{color:#a17e5c}
+.product-mark-image{display:flex;align-items:center;justify-content:center;width:100%;height:100%;letter-spacing:0}
+.product-mark-image img{display:block;width:auto;height:76px;max-width:112px;object-fit:contain}
+.product-mark-smolr img{height:66px;max-width:145px}
+.product-mark-paprly{display:flex;align-items:center;gap:7px;font:800 clamp(25px,3vw,39px)/1 var(--sans);letter-spacing:-.085em;color:#292a28}
+.paprly-symbol{display:inline-grid;place-items:center;width:36px;height:36px;border:2px solid currentColor;border-radius:9px;font:800 23px/1 var(--sans);letter-spacing:-.08em}
+.product-mark-tripzy{font:800 clamp(27px,3vw,40px)/1 var(--sans);letter-spacing:-.085em;color:#27332e}
+.product-mark-tripzy span{color:#a17e5c;margin-left:3px}
+@media(max-width:650px){.product-mark-image img{height:62px;max-width:90px}.product-mark-smolr img{height:54px;max-width:120px}.paprly-symbol{width:30px;height:30px;font-size:19px}}
+
 .product-type{position:absolute;left:17px;bottom:14px;font:700 8px var(--sans);letter-spacing:.16em;opacity:.65}
 .product-parrot .product-art{background:#e8e0d6;color:#28251f}
 .product-smolr .product-art{background:#f4e6ad;color:#25231c}
