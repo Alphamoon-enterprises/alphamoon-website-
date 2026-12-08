@@ -63,8 +63,6 @@
 .smolr-contact-art{height:300px;position:relative;display:grid;place-items:center;background:#fffdf7;overflow:hidden}
 .orbit{position:absolute;border:1px solid #e9dfb9;border-radius:50%;width:240px;height:240px}
 .orbit-two{width:330px;height:330px;border-color:#f1ead4}
-.smolr-big-mark{position:relative;z-index:2;font-size:45px;font-weight:800;letter-spacing:-.09em;color:#252525}
-.smolr-big-mark span{color:#ffc928}
-.bee-mark{position:absolute;z-index:3;top:75px;right:calc(50% - 110px);color:#d7a500;font-size:27px}
+.smolr-contact-logo{position:relative;z-index:2;width:min(230px,72%);height:auto;max-height:150px;object-fit:contain}
 @media(max-width:900px){.smolr-hero{grid-template-columns:1fr 1fr;gap:5%}.smolr-visual{height:420px}.smolr-feature-grid{grid-template-columns:1fr 1fr}.smolr-how-layout{gap:7%}}
 @media(max-width:650px){.smolr-hero{grid-template-columns:1fr;padding:48px 0 65px;gap:32px}.smolr-hero h1{font-size:clamp(45px,11vw,60px)}.smolr-logo{width:125px;margin:23px 0}.smolr-visual{height:340px}.smolr-statement{padding:66px 0}.smolr-statement-inner h2{font-size:42px}.smolr-experience{padding:70px 0}.smolr-feature-grid{grid-template-columns:1fr}.smolr-feature{min-height:0;padding:23px}.smolr-symbol{margin:17px 0 10px}.smolr-how{padding:68px 0}.smolr-how-layout,.design-grid,.smolr-contact{grid-template-columns:1fr;gap:28px}.smolr-how-layout h2,.design-grid h2{font-size:46px}.smolr-design{padding:68px 0}.design-grid{padding-top:32px}.roadmap-inner h2{font-size:46px}.smolr-roadmap{padding:68px 0}.smolr-contact{padding:68px 0}.smolr-contact-copy h2{font-size:46px}.smolr-contact-art{height:260px}}
