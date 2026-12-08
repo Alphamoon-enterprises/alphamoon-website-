@@ -1,8 +1,7 @@
-/* Paperly product page — salt-and-pepper minimalism */
+/* Paprly product page — salt-and-pepper minimalism */
 .paperly-page{background:#f7f7f5;color:#20211f}
 .paperly-page h1,.paperly-page h2,.paperly-page h3{font-family:"Inter","DM Sans",Arial,sans-serif;letter-spacing:-.055em}
 .paperly-page h1 em,.paperly-page h2 em{font-style:normal;color:#777a75;font-weight:400}
-.paperly-page .site-header{background:#f7f7f5;border-bottom-color:#e4e4df}
 .paperly-page .main-nav a:not(.nav-cta){color:#5f625e}
 .paperly-page .nav-cta{background:#20211f;color:#f7f7f5}
 .paperly-hero{padding:78px 0 94px;display:grid;grid-template-columns:.95fr 1.05fr;gap:7%;align-items:center}
