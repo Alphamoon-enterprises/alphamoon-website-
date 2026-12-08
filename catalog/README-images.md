@@ -1,23 +1,21 @@
 # Alphamoon catalogue artwork
 
-The source artwork supplied for this catalogue is a single 14-tile editorial collage. It has been split into 14 square PNG assets and named by catalogue item ID:
+Fourteen square PNG artwork files are committed in this directory, one for each catalogue item.
+
+## Files
 
 - `AM-SRV-01.png` through `AM-SRV-06.png`
 - `AM-PRD-01.png` through `AM-PRD-04.png`
 - `AM-DIG-01.png` through `AM-DIG-04.png`
 
-## Required repository layout
+## Source and mapping
 
-Place the 14 PNG files in `catalog/images/`. The directory currently exists but is empty until the binary assets are committed.
+The images were cropped from the supplied 14-tile editorial collage. They are individual square PNGs, not 14 independently generated source designs. See `../image-map.csv` for the item-to-image mapping.
 
-## Mapping
+## Feed links
 
-See `image-map.csv` for the exact source-to-item mapping and intended raw GitHub URLs.
+The draft CSV now points each `image_link` to the corresponding public raw GitHub image URL on the `catalogue-feed-draft` branch. Verify the image URLs in Meta's feed diagnostics before production import.
 
-## Feed status
+## Publishing note
 
-The draft CSV still uses placeholder image links. Do not import it as a production feed until the PNGs are committed, every raw image URL is verified, and the pricing/category eligibility blockers in `README.md` are resolved.
-
-## Artwork note
-
-These are crops from the supplied collage, not 14 independently generated source designs. Check each crop in the target catalogue before publishing.
+Review each crop at catalogue display size before publishing. The supplied artwork includes embedded item titles and descriptive copy.
