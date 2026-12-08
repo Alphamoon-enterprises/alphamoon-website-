@@ -1,39 +1,34 @@
 # Catalogue rollout — status and release gates
 
-## Current repository state
+## Current state
 
-- Working branch: `catalogue-feed-draft`
-- Pull request: #12 — remains open and draft
-- Catalogue items: 14
-- Artwork: 14 individual PNGs committed under `catalog/images/`
-- Image map: `image-map.csv`
-- Feed: `alphamoon-meta-catalogue-draft.csv`
-- Feed image links: mapped to the matching raw GitHub image URLs on this branch
+- Branch: `catalogue-feed-draft`
+- Pull request #12: open and draft
+- Master catalogue: 14 items
+- Provisional service feed: 10 items
+- Provisional digital-products feed: 4 items
+- Artwork: all 14 PNGs committed under `catalog/images/`
+- Image map: 14 item-to-file mappings
 - Main branch: unchanged by this rollout work
 
-## Item groups
+## Work completed in the branch
 
-- Core services: AM-SRV-01 through AM-SRV-06
-- Starter packages: AM-PRD-01 through AM-PRD-04
-- Digital products: AM-DIG-01 through AM-DIG-04
-
-## Work completed
-
-1. Confirmed all 14 artwork files exist in the branch.
-2. Confirmed the feed has 14 item IDs and matching image URL paths.
-3. Confirmed the image map lists the same 14 item IDs and filenames.
-4. Kept all prices blank rather than inventing commercial pricing.
-5. Kept the branch and pull request separate from `main`.
+1. Verified all 14 artwork files exist in GitHub.
+2. Verified the master feed and image map each contain 14 matching item IDs.
+3. Verified all master-feed image URLs use the corresponding raw GitHub path; no placeholder image URLs remain.
+4. Created provisional feed splits: 10 services/starter packages and 4 digital products.
+5. Corrected the product name to Paperly and normalized the Alphamoon Enterprises brand spelling.
+6. Updated this rollout documentation to reflect the actual repository state.
 
 ## Remaining blockers before Meta import
 
-1. Obtain real prices where Meta requires them. All 14 price cells are currently blank. Do not use zero as a placeholder.
-2. Decide whether to maintain separate Commerce Manager catalogues for professional services and digital products/apps/software. Meta's catalogue setup distinguishes these item types.
-3. Map the items to valid categories for the chosen catalogue type using Commerce Manager's field mapping and diagnostics.
-4. Open every destination URL in a browser and verify that it loads, matches the item and has a clear enquiry or product action.
-5. In Commerce Manager, confirm business eligibility, country availability, item approval and WhatsApp catalogue availability.
-6. Import the validated feed, review item diagnostics, and only then connect the approved catalogue to WhatsApp Business.
+1. **Pricing:** all 14 price cells remain blank. Obtain actual approved prices or confirm a Meta-supported quote-based workflow. Never use zero as a placeholder.
+2. **Catalogue type:** confirm whether Commerce Manager should use separate Professional Services and Digital Products / Apps & Software catalogues. The two feed splits are provisional, not yet Meta-validated.
+3. **Category mapping:** validate every category and field in Commerce Manager's feed mapping and item diagnostics.
+4. **Destination QA:** open all 14 links in a browser on mobile and desktop; verify matching content, working enquiry/product actions and no broken routes.
+5. **Meta account checks:** verify business portfolio permissions, country availability, commerce eligibility and WhatsApp catalogue support.
+6. **Import and connect:** upload the approved feed(s), resolve diagnostics, then connect the approved catalogue(s) to WhatsApp Business.
 
 ## Release boundary
 
-No Commerce Manager import, WhatsApp connection, PR merge or production deployment is represented as completed by this repository update. Keep PR #12 open and unmerged until the owner approves the validated release.
+No Commerce Manager import, WhatsApp connection, PR merge or production deployment is represented as completed. Keep PR #12 open and unmerged until the release gates are complete and the owner approves the rollout.

@@ -1,34 +1,39 @@
 # Alphamoon Meta catalogue — working draft
 
-This branch contains a 14-item catalogue working set for Alphamoon Enterprises.
+This branch contains a 14-item master catalogue and two provisional feed splits for Commerce Manager planning.
 
-## Repository contents
+## Files
 
-- `alphamoon-meta-catalogue-draft.csv` — 14 item records: 6 core services, 4 starter packages and 4 in-house digital products.
+- `alphamoon-meta-catalogue-draft.csv` — master list of all 14 items.
+- `professional-services-feed-draft.csv` — 10 core-service and starter-package records.
+- `digital-products-feed-draft.csv` — 4 in-house software/product records.
 - `image-map.csv` — item ID to committed artwork filename and public raw-image URL.
-- `images/` — all 14 individual PNG artworks, named by catalogue item ID.
-- `ROLLOUT-README.md` — rollout status, validation and release gates.
+- `images/` — all 14 individual PNG artworks named by item ID.
+- `ROLLOUT-README.md` — current status and release gates.
 
-## Verified in this branch
+## Verified repository checks
 
-- 14 unique item IDs are present in the CSV.
-- All 14 mapped image files exist under `catalog/images/`.
-- The CSV `image_link` values point to the corresponding raw GitHub files on this branch.
-- Artwork is square PNG, 1536 × 1536 px.
-- The branch is a draft and is not merged into `main`.
+- Master CSV: 14 records and 14 unique IDs.
+- Service split: 10 records.
+- Digital product split: 4 records.
+- Image map: 14 records matching the catalogue IDs.
+- All 14 PNG files exist in `catalog/images/`, square at 1536 × 1536 px.
+- Master CSV image links point to the matching raw GitHub image files on this branch.
+- No placeholder image URLs remain.
+- Product naming uses **Paperly** consistently.
 
-## Not ready for Meta import
+## Import status: NOT READY
 
-The feed is intentionally not marked production-ready.
+The split files are planning drafts, not approved production feeds.
 
-1. **Price is missing for all 14 items.** Meta's catalogue data guidance requires a price in number + ISO currency format for product listings. These services and software are quote-based / pricing not yet confirmed. Do not enter zero or invent a starting price. Confirm a Meta-supported approach for quote-based professional services and provide real prices for any items that require them.
-2. **Catalogue type needs to be selected correctly.** Meta distinguishes professional services from digital products/apps and software. The 14-item master list mixes these types. Confirm the intended Commerce Manager catalogue type and whether separate service and software catalogues are required before import.
-3. **Category mapping must be validated in Commerce Manager.** The current `fb_product_category=services` values are working labels, not verified Meta taxonomy values. Map each item to the category options accepted by the selected catalogue type.
-4. **Destination URLs need a live browser check.** Confirm each product/service destination is public, loads correctly on mobile, and describes the matching offer. Tripzy currently points to the homepage products section because no dedicated product page is included in this repository snapshot.
-5. **Item eligibility and account availability are Meta-side checks.** Validate the business portfolio, country availability, commerce eligibility, item diagnostics and WhatsApp catalogue support in Commerce Manager.
+1. **Price is missing for all 14 items.** Meta's catalogue data guidance requires price information for product listings. These offers are quote-based or have no confirmed public price. Do not enter zero or invent a starting price. Confirm the accepted workflow for quote-based professional services and provide real prices wherever required.
+2. **Catalogue type must be confirmed.** Meta distinguishes professional services from digital products/apps and software. The two split files are separated on that basis as a provisional structure; confirm the exact catalogue types available in this business portfolio before importing.
+3. **Category mapping is unverified.** The current `fb_product_category` values are working labels, not confirmed Meta taxonomy values. Use Commerce Manager field mapping and item diagnostics.
+4. **Destination pages require a live browser check.** Verify every item URL on mobile and desktop, and ensure each destination describes the matching offer. Tripzy currently links to the homepage products section because a dedicated product page is not included in this repository snapshot.
+5. **Account eligibility is Meta-side.** Confirm business portfolio control, country availability, commerce eligibility, item approval and WhatsApp catalogue availability in Commerce Manager.
 
-## Important
+## Do not
 
-- Do not replace missing prices with `0.00 INR` or a nominal amount.
-- Do not claim Meta approval based on a valid CSV or working image URLs.
-- Do not merge this branch into `main` until the feed has passed Meta diagnostics and the owner approves release.
+- Replace missing prices with `0.00 INR` or a nominal amount.
+- Treat a valid CSV or working image URL as Meta approval.
+- Merge this branch into `main` before the feed passes Meta diagnostics and the owner approves release.
