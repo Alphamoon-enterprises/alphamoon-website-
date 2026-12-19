@@ -58,22 +58,9 @@ $("#project-grid").addEventListener("click",e=>{const card=e.target.closest("[da
 $("#mobile-menu").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
 $("#close-detail")?.addEventListener("click",()=>$("#detail-panel").classList.remove("open"));
 
-const loginScreen=$("#login-screen"),appShell=$("#app-shell"),loginForm=$("#login-form"),loginError=$("#login-error"),loginButton=$("#login-submit");
-async function checkSession(){
- try{const r=await fetch("/api/admin/session",{credentials:"same-origin",cache:"no-store"});if(r.ok){loginScreen.classList.add("is-hidden");appShell.classList.remove("is-hidden");load();}else{loginScreen.classList.remove("is-hidden");appShell.classList.add("is-hidden");}}catch(_){loginScreen.classList.remove("is-hidden");}
-}
-loginForm.addEventListener("submit",async e=>{
- e.preventDefault();loginError.textContent="";loginButton.disabled=true;loginButton.textContent="Signing in…";
- try{
-  const response=await fetch("/api/admin/login",{method:"POST",credentials:"same-origin",headers:{"content-type":"application/json"},body:JSON.stringify({username:$("#admin-username").value,password:$("#admin-password").value})});
-  const data=await response.json().catch(()=>({}));
-  if(!response.ok)throw new Error(data.error||"Unable to sign in.");
-  $("#admin-password").value="";loginScreen.classList.add("is-hidden");appShell.classList.remove("is-hidden");load();
- }catch(error){loginError.textContent=error.message;$("#admin-password").value="";}
- finally{loginButton.disabled=false;loginButton.innerHTML='Sign in <span>↗</span>';}
-});
-$("#logout-button").addEventListener("click",async()=>{
- await fetch("/api/admin/logout",{method:"POST",credentials:"same-origin"});
- appShell.classList.add("is-hidden");loginScreen.classList.remove("is-hidden");state.connected=false;state.projects=[];state.deployments=[];
-});
-checkSession();
+// Temporary UI-preview mode: authentication is bypassed in the browser.
+// The Cloudflare data endpoint remains protected; no account data is exposed.
+const loginScreen=$("#login-screen"),appShell=$("#app-shell");
+loginScreen.classList.add("is-hidden");
+appShell.classList.remove("is-hidden");
+load();
