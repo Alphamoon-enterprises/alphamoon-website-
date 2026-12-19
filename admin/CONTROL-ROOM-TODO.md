@@ -26,16 +26,19 @@
 
 
 ## Phase 3 — Team collaboration and governance
-- [ ] Add a Change Log view that records meaningful Control Room changes with timestamp, actor, action, affected item, and before/after details where appropriate.
+- [x] Add a Change Log view for Cloudflare deployment activity, newest first.
+- [ ] Extend the Change Log to record authenticated user actions, actor identity, affected item, and before/after details.
 - [ ] Make the Change Log searchable/filterable by date, user, project, and event type; distinguish user actions from automated/system events.
-- [ ] Replace the starter My Tasks checklist with a collaborative task proposal workflow.
-- [ ] Allow any authorised user to suggest a task with a title, context, priority, and optional project link.
-- [ ] Keep new proposals in a Pending Suggestions queue; do not add them to the official To-do list until consensus is reached.
+- [x] Replace the starter My Tasks heading with a team To-do and task-suggestion interface (local preview only).
+- [x] Add a task suggestion form with title and context (local preview only).
+- [ ] Add authenticated user identity, priority, and optional project link to suggestions.
+- [x] Show submitted local-preview suggestions separately from official To-do items.
+- [ ] Persist pending proposals in shared storage and enforce the unanimous approval gate server-side.
 - [ ] Require approval from every currently authorised team member, including an explicit Mithran approval, before a suggestion becomes an official To-do.
 - [ ] Show each person's approval state and retain the proposal/decision history in the Change Log.
 - [ ] Define how membership changes affect pending votes (for example, freeze the eligible voter list when a proposal is submitted) before implementation.
-- [ ] Add a floating chat-head launcher that opens a compact, dismissible assistant pop-up panel.
-- [ ] Prototype loading ChatGPT inside the panel using a webview/embedded browser, and verify sign-in, cookies, mobile behaviour, and embedding restrictions.
+- [x] Add a floating chat-head launcher and dismissible pop-up with a ChatGPT webview attempt and open-in-new-tab fallback.
+- [ ] Verify ChatGPT embedding, sign-in, cookies, and mobile behaviour after deployment; ChatGPT may block iframe embedding.
 - [ ] If ChatGPT blocks iframe/webview embedding or the experience is unreliable, use a secured API-powered assistant in the same pop-up instead; never expose API keys in client-side code.
 - [ ] Keep the assistant panel available across Control Room views without obscuring primary navigation or content.
 
@@ -50,3 +53,10 @@
 - The endpoint is currently temporarily unauthenticated; do not expose private project metadata until access protection is restored.
 - The task checklist is currently a starter UI and does not persist changes.
 - Alpha-Copilot currently answers using the live Cloudflare project snapshot; open-ended AI is not connected yet.
+
+
+## Implementation boundary
+- The Change Log currently displays Cloudflare deployment events only; authenticated user/system audit events require a protected backend.
+- Task suggestions currently use this browser's localStorage for UI preview only. They are not shared, votes are not recorded, and no suggestion can become an official task yet.
+- The ChatGPT pop-up attempts to load https://chatgpt.com in an iframe. If ChatGPT blocks embedding, users can open it in a new tab. This must be tested in the deployed browser/device.
+- Do not represent the Control Room as a secure collaborative workspace until authentication, role management, shared persistence, and server-enforced unanimous approval are implemented.
