@@ -60,3 +60,18 @@
 - Task suggestions currently use this browser's localStorage for UI preview only. They are not shared, votes are not recorded, and no suggestion can become an official task yet.
 - The ChatGPT pop-up attempts to load https://chatgpt.com in an iframe. If ChatGPT blocks embedding, users can open it in a new tab. This must be tested in the deployed browser/device.
 - Do not represent the Control Room as a secure collaborative workspace until authentication, role management, shared persistence, and server-enforced unanimous approval are implemented.
+
+
+## Live event log implementation
+- [x] Add a D1-backed Pages Function at /api/admin/log for bounded event writes and recent-event reads.
+- [x] Add SQL migration at migrations/0001_control_room_logs.sql.
+- [x] Add client polling every 10 seconds and capture dashboard-open, JavaScript-error, and unhandled-rejection events.
+- [ ] Create a Cloudflare D1 database, apply the migration, and bind it to Pages as CONTROL_ROOM_DB.
+- [ ] Protect /admin/* and /api/admin/* with a Cloudflare Access application before use. The endpoint reads the Access identity header and must never be exposed outside Access.
+- [ ] Validate the Cloudflare Access JWT server-side (team domain and audience) before trusting identity headers; do not rely on a bare header if the route is not protected by Access.
+- [ ] Add rate limits, retention policy, and server-side audit coverage for task approvals and administrative changes.
+
+## Live log safety notes
+- The API requires a D1 binding and an Access identity header; it is not production-ready until Cloudflare Access and JWT validation are configured.
+- The current browser reports dashboard-open and JavaScript errors only. Do not log passwords, tokens, message contents, or sensitive personal data.
+- This is a backend event log, not a file that the assistant continuously watches. The dashboard polls it; entries can be inspected when the user shares access/results in a conversation.
