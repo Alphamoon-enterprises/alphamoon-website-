@@ -1,56 +1,51 @@
 const $=s=>document.querySelector(s);
-const state={projects:[],deployments:[],activity:[],filter:"all",selected:null,connected:false};
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const dateText=v=>v?new Date(v).toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"}):"Not available";
-$("#today").textContent=new Date().toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short",year:"numeric"});
-function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),2600)}
+const state={projects:[],selected:""};
+const fmt=v=>v?new Date(v).toLocaleString(undefined,{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}):"—";
+const href=v=>{if(!v)return "";return v.startsWith("http")?v:"https://"+v};
+const link=(url,label)=>url?'<a href="'+esc(href(url))+'" target="_blank" rel="noopener">'+esc(label||url)+' ↗</a>':'<span>Not available</span>';
+function prodDomain(p){const custom=(p.domains||[])[0];return custom|| (p.subdomain?p.subdomain+".pages.dev":"");}
+function sourceText(p){const d=p.latest_deployment||{};return {repo:p.repo_url,repoLabel:p.owner&&p.repo_name?p.owner+"/"+p.repo_name:"Git repository not reported",branch:d.branch||p.production_branch||"Branch unavailable"}}
 function render(){
- const q=$("#search").value.trim().toLowerCase();
- const sorted=[...state.projects].sort((a,b)=>new Date(b.latest_deployment?.created_on||b.created_on||0)-new Date(a.latest_deployment?.created_on||a.created_on||0));
- const filtered=sorted.filter(p=>{const d=p.latest_deployment||{},env=(d.environment||"").toLowerCase(),matches=(p.name||"").toLowerCase().includes(q)||(p.production_branch||"").toLowerCase().includes(q);return matches&&(state.filter==="all"||(state.filter==="production"?env==="production":env==="preview"))});
- $("#project-count").textContent=state.connected?state.projects.length:"—";
- $("#stat-projects").textContent=state.connected?state.projects.length:"—";
- $("#stat-production").textContent=state.connected?state.projects.filter(p=>p.latest_production).length:"—";
- $("#stat-preview").textContent=state.connected?state.projects.filter(p=>p.latest_preview).length:"—";
- $("#stat-attention").textContent=state.connected?state.deployments.filter(d=>/fail|cancel/i.test(d.status||"")).length:"—";
- if(state.connected){
-  $("#account-name").textContent=state.account?.name||"Cloudflare account";
-  $("#account-meta").textContent=(state.projects.length+" Pages projects · Account ID "+(state.account?.id||"available"));
-  $("#last-fetched").textContent="Synced "+dateText(state.fetched_at);
-  $("#activity-list").innerHTML=state.activity.length?state.activity.slice(0,8).map(a=>'<article class="activity-item"><span class="activity-marker '+(/fail|cancel/i.test(a.status||"")?"bad":"")+'"></span><div class="activity-main"><strong>'+esc(a.title)+'</strong><p>'+esc(a.detail||"Deployment update")+'</p><small>'+esc(a.branch||"branch unavailable")+' · '+esc(dateText(a.created_on))+'</small></div><span class="status-pill '+(/success/i.test(a.status||"")?"live":/fail|cancel/i.test(a.status||"")?"failed":"")+'">'+esc((a.status||"unknown").toUpperCase())+'</span></article>').join(""):'<div class="activity-empty">No recent deployment events were returned.</div>';
- }
- if(!state.connected){$("#project-grid").innerHTML='<div class="empty-state"><div class="empty-symbol">◫</div><strong>Cloudflare data unavailable</strong><p>Check the API token and account permissions.</p></div>';return;}
- $("#project-grid").innerHTML=filtered.length?filtered.map(p=>{
-  const d=p.latest_deployment||{},status=(d.status||"no deployment").toLowerCase(),pill=/success/i.test(status)?"live":/fail|cancel/i.test(status)?"failed":d.environment==="preview"?"preview":"";
-  const url=d.url||(p.domains||[]).map(x=>x.startsWith("http")?x:"https://"+x)[0]||(p.subdomain?"https://"+p.subdomain+".pages.dev":"");
-  const branch=d.branch||p.production_branch||"—";
-  return '<article class="project-card '+(state.selected===p.name?"selected":"")+'" data-project="'+esc(p.name)+'"><div class="project-card-head"><div><div class="project-name">'+esc(p.name)+'</div><div class="project-repo">'+esc(p.repo_name?(p.owner+"/"+p.repo_name):"Git source: "+(p.source_type||"not reported"))+'</div></div><span class="status-pill '+pill+'">'+esc(status.toUpperCase())+'</span></div>'+(url?'<a class="project-url" href="'+esc(url)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">↗ Open live page</a>':'<span class="project-url">No serving URL returned</span>')+'<div class="project-meta"><div><span class="meta-label">Production branch</span><span class="meta-value">'+esc(p.production_branch||"—")+'</span></div><div><span class="meta-label">Latest environment</span><span class="meta-value">'+esc(d.environment||"—")+'</span></div><div><span class="meta-label">Latest update</span><span class="meta-value">'+esc(dateText(d.created_on))+'</span></div><div><span class="meta-label">Commit</span><span class="meta-value">'+esc((d.commit_hash||"—").slice(0,8))+'</span></div></div><div class="card-foot"><span>'+esc((p.domains||[]).length)+' custom domain(s)</span><a href="#" data-open-project="'+esc(p.name)+'">Project details ↗</a></div></article>';
- }).join(""):'<div class="empty-state"><strong>No matching projects</strong><p>Try another search or filter.</p></div>';
- $("#deployment-rows").innerHTML=state.deployments.length?state.deployments.slice(0,30).map(d=>'<tr><td><strong>'+esc(d.project_name)+'</strong></td><td>'+esc(d.environment)+'</td><td><span class="status-pill '+(/success/i.test(d.status||"")?"live":/fail|cancel/i.test(d.status||"")?"failed":"")+'">'+esc((d.status||"UNKNOWN").toUpperCase())+'</span></td><td>'+esc(d.branch||"—")+' · '+esc((d.commit_hash||"").slice(0,8))+'</td><td>'+esc(dateText(d.created_on))+'</td><td>'+(d.url?'<a href="'+esc(d.url)+'" target="_blank" rel="noopener">Open ↗</a>':"—")+'</td></tr>').join(""):'<tr><td colspan="6" class="table-empty">No deployments returned.</td></tr>';
-}
-function showDetails(name){
- const p=state.projects.find(x=>x.name===name);if(!p)return;state.selected=name;const d=p.latest_deployment||{};
- const domains=(p.domains||[]).map(x=>'<a target="_blank" rel="noopener" href="'+esc(x.startsWith("http")?x:"https://"+x)+'">'+esc(x)+' ↗</a>').join("<br>")||"No custom domains";
- const history=(p.deployments||[]).slice(0,10).map(x=>'<div class="detail-deployment"><strong>'+esc(x.environment)+' · '+esc(x.status)+'</strong><small>'+esc(x.branch||"—")+' · '+esc(dateText(x.created_on))+'</small><small>'+esc(x.commit_message||x.commit_hash||"No commit details")+'</small>'+(x.url?'<a target="_blank" rel="noopener" href="'+esc(x.url)+'">Open deployment ↗</a>':"")+'</div>').join("")||"<p>No deployment history returned.</p>";
- $("#detail-panel").classList.add("open");
- $("#detail-panel").innerHTML='<div class="detail-top"><span class="eyebrow">PROJECT SNAPSHOT</span><button id="close-detail" aria-label="Close details">×</button></div><div class="detail-content"><h3>'+esc(p.name)+'</h3><div class="detail-block"><small>Live serving links</small><strong>'+(d.url?'<a target="_blank" rel="noopener" href="'+esc(d.url)+'">'+esc(d.url)+' ↗</a>':"No latest deployment URL")+'</strong>'+domains+'</div><div class="detail-block"><small>Git repository</small><strong>'+(p.repo_url?'<a target="_blank" rel="noopener" href="'+esc(p.repo_url)+'">'+esc(p.owner+"/"+p.repo_name)+' ↗</a>':esc(p.source_type||"Not reported"))+'</strong></div><div class="detail-block"><small>Serving branch</small><strong>'+esc(p.production_branch||"Not configured")+'</strong></div><div class="detail-block"><small>Latest deployment</small><strong>'+esc(d.environment||"—")+' / '+esc(d.status||"—")+'</strong><p>'+esc(dateText(d.created_on))+'</p></div><div class="detail-block"><small>Latest change / commit</small><strong>'+esc(d.commit_message||"No commit message returned")+'</strong><p>'+esc(d.commit_hash||"Commit hash unavailable")+'</p><p>Branch: '+esc(d.branch||"—")+'</p></div><div class="detail-block"><small>Change log / deployment activity</small>'+history+'</div></div><div class="detail-note"><span class="live-dot"></span> Live Cloudflare API data</div>';
- $("#close-detail").addEventListener("click",()=>$("#detail-panel").classList.remove("open"));render();
+ const projects=[...state.projects].sort((a,b)=>new Date(b.latest_deployment?.created_on||b.created_on||0)-new Date(a.latest_deployment?.created_on||a.created_on||0));
+ $("#project-count").textContent=projects.length;
+ $("#production-count").textContent=projects.filter(p=>p.latest_production).length;
+ $("#preview-count").textContent=projects.filter(p=>p.latest_preview).length;
+ const select=$("#project-select"),current=state.selected;
+ select.innerHTML='<option value="">All projects</option>'+projects.map(p=>'<option value="'+esc(p.name)+'">'+esc(p.name)+'</option>').join("");
+ select.value=current;
+ $("#project-rows").innerHTML=projects.length?projects.map(p=>{
+  const prod=p.latest_production,prev=p.latest_preview,src=sourceText(p),latest=p.latest_deployment||{};
+  const prodUrl=prodDomain(p),previewUrl=prev?.url;
+  const prodState=prod?'<span class="env">PRODUCTION</span>':'<span class="env missing">NO DEPLOYMENT</span>';
+  const prevState=prev?'<span class="env preview">PREVIEW</span>':'<span class="env missing">NO PREVIEW</span>';
+  return '<tr data-name="'+esc(p.name)+'" class="'+(current===p.name?"selected":"")+'"><td><strong>'+esc(p.name)+'</strong><small>'+esc(p.source_type||"Cloudflare Pages")+'</small></td><td>'+prodState+'<small>'+link(prodUrl,prodUrl||"No live domain")+'</small></td><td>'+prevState+'<small>'+link(previewUrl,previewUrl||"No preview deployment")+'</small></td><td><strong>'+esc(fmt(latest.created_on))+'</strong><small>'+esc(latest.commit_message||latest.commit_hash?.slice(0,8)||"No commit details")+'</small></td><td>'+link(src.repo,src.repoLabel)+'<small>Branch: '+esc(src.branch)+'</small></td></tr>';
+ }).join(""):'<tr><td colspan="5">No Pages projects returned.</td></tr>';
+ const p=projects.find(x=>x.name===current);
+ $("#selected-name").textContent=p?p.name:"All projects";
+ $("#selected-status").textContent=p?(p.latest_deployment?.status||"No deployment"):"Select a project for its deployment details";
+ if(!p){$("#selected-domains").innerHTML="Choose a project above to inspect its domains.";$("#selected-deployments").innerHTML="Production and preview deployment links will appear here.";$("#selected-repo").innerHTML="GitHub repository and branch details will appear here.";$("#selected-change").innerHTML="The most recent commit and deployment details will appear here.";return;}
+ const prod=p.latest_production,prev=p.latest_preview,latest=p.latest_deployment||{},src=sourceText(p);
+ const domains=[...(p.domains||[])];if(p.subdomain)domains.push(p.subdomain+".pages.dev");
+ $("#selected-domains").innerHTML=domains.length?[...new Set(domains)].map(d=>link(d,d)).join("<br>"):"No domains returned by Cloudflare.";
+ $("#selected-deployments").innerHTML='<p>Production · '+esc(prod?.status||"Not deployed")+'</p>'+link(prodDomain(p),"Open production site")+'<p>Preview · '+esc(prev?.status||"No preview")+'</p>'+link(prev?.url,"Open latest preview")+(prod?.url?'<p>Production deployment build</p>'+link(prod.url,"Open deployment-specific URL"):"");
+ $("#selected-repo").innerHTML=link(src.repo,src.repoLabel)+'<p>Production branch: '+esc(p.production_branch||"Not reported")+'</p><p>Latest deployment branch: '+esc(latest.branch||"Not reported")+'</p>';
+ $("#selected-change").innerHTML='<strong>'+esc(latest.commit_message||"Commit message unavailable")+'</strong><p>'+esc(latest.commit_hash||"Commit hash unavailable")+'</p><p>'+esc(fmt(latest.created_on))+' · '+esc(latest.environment||"—")+' · '+esc(latest.status||"—")+'</p>';
 }
 async function load(){
- const button=$("#refresh");button.disabled=true;button.innerHTML="↻ Loading";
+ $("#refresh").disabled=true;$("#connection").textContent="Syncing";$("#connection").classList.remove("ok");$("#error").textContent="";
  try{
-  const response=await fetch("/api/admin/cloudflare",{headers:{Accept:"application/json"},cache:"no-store"});
-  const data=await response.json();if(!response.ok)throw new Error(data.error||"Cloudflare connection unavailable");
-  state.projects=data.projects||[];state.deployments=data.deployments||[];state.activity=data.activity||[];state.account=data.account||{};state.fetched_at=data.fetched_at;state.connected=true;
-  $("#connection-notice").classList.add("hidden");render();toast("Live Cloudflare data refreshed");
- }catch(error){
-  state.connected=false;render();$("#connection-notice").classList.remove("hidden");
-  $("#connection-notice").innerHTML='<span class="notice-icon">!</span><div><strong>Cloudflare connection issue</strong><p>'+esc(error.message)+'</p></div><span class="notice-tag">ACTION</span>';toast(error.message);
- }finally{button.disabled=false;button.innerHTML='↻ <span>Refresh data</span>';}
+  const r=await fetch("/api/admin/cloudflare",{headers:{Accept:"application/json"},cache:"no-store"});const data=await r.json();if(!r.ok)throw new Error(data.error||"Cloudflare API request failed");
+  state.projects=data.projects||[];state.account=data.account||{};state.fetched=data.fetched_at;
+  $("#account-name").textContent=state.account.name||"Cloudflare account";
+  $("#account-meta").textContent="Account ID · "+(state.account.id||"available");
+  $("#synced").textContent=fmt(state.fetched);
+  $("#connection").innerHTML="<i></i> Connected";$("#connection").classList.add("ok");
+  render();
+ }catch(e){$("#connection").textContent="Connection issue";$("#error").textContent=e.message;$("#project-rows").innerHTML='<tr><td colspan="5">'+esc(e.message)+'</td></tr>';}
+ finally{$("#refresh").disabled=false;}
 }
-$("#refresh").addEventListener("click",load);$("#search").addEventListener("input",render);
-document.querySelectorAll(".filter").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));btn.classList.add("active");state.filter=btn.dataset.filter;render()}));
-$("#project-grid").addEventListener("click",e=>{const card=e.target.closest("[data-project]"),link=e.target.closest("[data-open-project]"),name=link?.dataset.openProject||card?.dataset.project;if(name){e.preventDefault();showDetails(name)}});
-$("#mobile-menu").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
-$("#close-detail")?.addEventListener("click",()=>$("#detail-panel").classList.remove("open"));
+$("#project-select").addEventListener("change",e=>{state.selected=e.target.value;render();});
+$("#project-rows").addEventListener("click",e=>{const row=e.target.closest("tr[data-name]");if(row){state.selected=row.dataset.name;render();}});
+$("#refresh").addEventListener("click",load);
 load();
