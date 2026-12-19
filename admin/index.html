@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#F5E4D0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Control Room — Alphamoon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./control-room.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="/" aria-label="Alphamoon home"><span class="brand-mark">A<span>.</span></span><span class="brand-name">ALPHA<span>MOON</span><small>CONTROL ROOM</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav">
+        <a class="nav-item active" href="#overview"><span class="nav-icon">▦</span>Overview</a>
+        <a class="nav-item" href="#projects"><span class="nav-icon">◫</span>Projects</a>
+        <a class="nav-item" href="#deployments"><span class="nav-icon">↗</span>Deployments</a>
+        <a class="nav-item" href="#integrations"><span class="nav-icon">⌘</span>Integrations</a>
+      </nav>
+      <div class="side-bottom">
+        <div class="side-label">PLATFORM</div>
+        <div class="platform-chip"><span class="cloudflare-mark">◉</span><span>Cloudflare</span><span class="live-dot"></span></div>
+        <div class="sidebar-foot">PRIVATE WORKSPACE<br>ALPHAMOON ENTERPRISES</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Open menu">☰</button>
+        <div class="crumb">Workspace <span>/</span> <strong>Overview</strong></div>
+        <div class="top-actions"><span class="secure-label"><i></i> PRIVATE AREA</span><a class="site-link" href="/" target="_blank" rel="noopener">View website ↗</a><div class="avatar">A</div></div>
+      </header>
+
+      <section class="page" id="overview">
+        <div class="welcome-row">
+          <div><p class="eyebrow">ALPHAMOON / OPERATIONS</p><h1>Control Room<span>.</span></h1><p class="intro">A clear view of what's running, what's changed, and what needs attention.</p></div>
+          <div class="date-block"><span class="date-label">CLOUD INFRASTRUCTURE</span><strong id="today">—</strong></div>
+        </div>
+
+        <div class="notice" id="connection-notice"><span class="notice-icon">i</span><div><strong>Cloudflare connection pending</strong><p>Connect the read-only API token and Access settings to load live projects and deployments. No sample deployment data is being presented as real.</p></div><span class="notice-tag">SETUP</span></div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Pages projects</span><span class="stat-icon">▦</span></div><strong id="stat-projects">—</strong><small>In this Cloudflare account</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Production deployments</span><span class="stat-icon">◎</span></div><strong id="stat-production">—</strong><small>Latest production releases</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Preview deployments</span><span class="stat-icon">⌁</span></div><strong id="stat-preview">—</strong><small>Latest preview builds</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Needs attention</span><span class="stat-icon">!</span></div><strong id="stat-attention">—</strong><small>Failed or cancelled builds</small></article>
+        </div>
+
+        <div class="section-head" id="projects"><div><p class="eyebrow">YOUR CLOUDFLARE ACCOUNT</p><h2>Projects <span id="project-count" class="count-pill">—</span></h2></div><button class="refresh-button" id="refresh">↻ <span>Refresh data</span></button></div>
+        <div class="filters"><div class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Search projects..." aria-label="Search projects"></div><div class="filter-pills"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="production">Production</button><button class="filter" data-filter="preview">Preview</button></div></div>
+        <div class="project-grid" id="project-grid"><div class="empty-state"><div class="empty-symbol">◫</div><strong>Waiting for Cloudflare</strong><p>Once the secure connection is configured, your Pages projects will appear here with their production and preview deployments.</p></div></div>
+
+        <section class="deployment-section" id="deployments"><div class="section-head"><div><p class="eyebrow">LATEST ACTIVITY</p><h2>Recent deployments</h2></div><span class="subtle-label">LATEST PER PROJECT</span></div><div class="table-wrap"><table><thead><tr><th>PROJECT</th><th>ENVIRONMENT</th><th>STATUS</th><th>BRANCH / COMMIT</th><th>DEPLOYED</th><th></th></tr></thead><tbody id="deployment-rows"><tr><td colspan="6" class="table-empty">Live deployment history will appear after connection.</td></tr></tbody></table></div></section>
+
+        <section class="integrations-section" id="integrations"><div class="section-head"><div><p class="eyebrow">CONNECTED TOOLS</p><h2>Integrations</h2></div></div><div class="integration-grid"><article class="integration-card connected"><div class="integration-logo cloudflare-mark">◉</div><div><strong>Cloudflare</strong><small>Pages · Deployments · Domains</small></div><span class="integration-status"><i></i> First connection</span></article><article class="integration-card"><div class="integration-logo ai-mark">✳</div><div><strong>AI Studio</strong><small>Models and app projects</small></div><span class="coming">PLANNED</span></article><article class="integration-card"><div class="integration-logo chat-mark">◎</div><div><strong>ChatGPT</strong><small>Projects and workflows</small></div><span class="coming">PLANNED</span></article><article class="integration-card"><div class="integration-logo firebase-mark">ϟ</div><div><strong>Firebase</strong><small>Apps and hosting</small></div><span class="coming">PLANNED</span></article></div></section>
+        <footer class="footer"><span>ALPHAMOON ENTERPRISES</span><span>Ideas. Strategy. Growth.</span><span>CONTROL ROOM · PRIVATE</span></footer>
+      </section>
+    </main>
+
+    <aside class="detail-panel" id="detail-panel"><div class="detail-top"><span class="eyebrow">PROJECT SNAPSHOT</span><button id="close-detail" aria-label="Close details">×</button></div><div class="detail-placeholder"><div class="detail-orbit">◌</div><strong>Project details</strong><p>Select a project card to inspect its deployment history, domains, branch and commit information.</p></div><div class="detail-note"><span class="live-dot"></span> Live data will be fetched securely from Cloudflare.</div></aside>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="./control-room.js" defer></script>
+</body>
+</html>
