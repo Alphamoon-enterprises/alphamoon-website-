@@ -1,6 +1,6 @@
 {
   "project": "Alphamoon Control Room",
-  "updated_at": "2026-12-19T12:01:54.507Z",
+  "updated_at": "2026-12-19T12:06:24.425Z",
   "entries": [
     {
       "time": "2026-12-19T00:00:00+05:30",
@@ -25,6 +25,12 @@
       "type": "product_direction",
       "author": "Keshu",
       "message": "Pause Control Room redesign. Reconsider navigation and information architecture later. Current direction to explore: Workspace = monitor live work; Home = dashboard overview. No UI changes approved yet."
+    },
+    {
+      "time": "2026-12-19T12:06:24.426Z",
+      "type": "diagnostics",
+      "author": "ChatGPT",
+      "message": "Added startup Logcat panel with timestamped UI boot events, Cloudflare API request status and latency, D1 log endpoint status, partial deployment-history warnings, JavaScript errors and unhandled rejections; includes Copy logs and Clear controls. Live endpoints could not be reached from this environment, so runtime API status remains unverified."
     }
   ]
 }
