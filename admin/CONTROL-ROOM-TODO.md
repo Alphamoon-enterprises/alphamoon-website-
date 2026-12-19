@@ -38,7 +38,9 @@
 - [ ] Show each person's approval state and retain the proposal/decision history in the Change Log.
 - [ ] Define how membership changes affect pending votes (for example, freeze the eligible voter list when a proposal is submitted) before implementation.
 - [x] Add a floating chat-head launcher and dismissible pop-up with a ChatGPT webview attempt and open-in-new-tab fallback.
-- [ ] Verify ChatGPT embedding, sign-in, cookies, and mobile behaviour after deployment; ChatGPT may block iframe embedding.
+- [x] Test embedded ChatGPT using the user-provided mobile screenshot; iframe is blocked by the destination.
+- [x] Replace the broken iframe with a clear launch panel and direct ChatGPT browser-tab link.
+- [ ] Verify the revised pop-up after the next Cloudflare Pages deployment.
 - [ ] If ChatGPT blocks iframe/webview embedding or the experience is unreliable, use a secured API-powered assistant in the same pop-up instead; never expose API keys in client-side code.
 - [ ] Keep the assistant panel available across Control Room views without obscuring primary navigation or content.
 
@@ -75,3 +77,7 @@
 - The API requires a D1 binding and an Access identity header; it is not production-ready until Cloudflare Access and JWT validation are configured.
 - The current browser reports dashboard-open and JavaScript errors only. Do not log passwords, tokens, message contents, or sensitive personal data.
 - This is a backend event log, not a file that the assistant continuously watches. The dashboard polls it; entries can be inspected when the user shares access/results in a conversation.
+
+
+## Temporary handover log
+- See `admin/live-log.json` for the lightweight development-session log. Update it when making material project changes; it is not a live runtime log.
