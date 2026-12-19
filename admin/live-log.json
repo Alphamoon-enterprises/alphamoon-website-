@@ -1,0 +1,24 @@
+{
+  "project": "Alphamoon Control Room",
+  "updated_at": "2026-12-19T11:59:56.271Z",
+  "entries": [
+    {
+      "time": "2026-12-19T00:00:00+05:30",
+      "type": "feature",
+      "author": "ChatGPT",
+      "message": "Added floating Alpha-Copilot chat-head and assistant pop-up."
+    },
+    {
+      "time": "2026-12-19T00:00:00+05:30",
+      "type": "test",
+      "author": "ChatGPT",
+      "message": "User screenshot confirms ChatGPT blocks iframe embedding; embedded page displays a failed-frame icon."
+    },
+    {
+      "time": "2026-12-19T11:59:56.274Z",
+      "type": "fix",
+      "author": "ChatGPT",
+      "message": "Replaced failed embedded iframe with a compact ChatGPT launch panel and direct secure browser-tab link. Kept dashboard chat-head persistent."
+    }
+  ]
+}
