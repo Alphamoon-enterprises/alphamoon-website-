@@ -9,13 +9,13 @@ export async function onRequestGet({env}){
   else{try{const accounts=await cfGet("/accounts",env.CF_API_TOKEN);account=(accounts||[]).find(a=>a.id===accountId)||null}catch(_){}}
   const projects=await cfGet("/accounts/"+accountId+"/pages/projects",env.CF_API_TOKEN);
   const shaped=await Promise.all((projects||[]).map(async project=>{
-   let deployments=[];try{deployments=await cfGet("/accounts/"+accountId+"/pages/projects/"+encodeURIComponent(project.name)+"/deployments?per_page=20",env.CF_API_TOKEN)}catch(_){}
+   let deployments=[],deploymentError=null;try{deployments=await cfGet("/accounts/"+accountId+"/pages/projects/"+encodeURIComponent(project.name)+"/deployments?per_page=20",env.CF_API_TOKEN)}catch(e){deploymentError=e.message||"Deployment list request failed"}
    const items=(deployments||[]).map(d=>shapeDeployment(project.name,d)).sort((a,b)=>new Date(b.created_on||0)-new Date(a.created_on||0));
    const source=project.source||{},config=source.config||{};
-   return {name:project.name,subdomain:project.subdomain||null,production_branch:project.production_branch||null,domains:project.domains||[],created_on:project.created_on||null,source_type:source.type||null,repo_name:config.repo_name||null,owner:config.owner||null,repo_url:config.repo_name&&config.owner?"https://github.com/"+config.owner+"/"+config.repo_name:null,latest_deployment:items[0]||null,latest_production:items.find(d=>d.environment==="production")||null,latest_preview:items.find(d=>d.environment==="preview")||null,deployments:items};
+   return {name:project.name,subdomain:project.subdomain||null,production_branch:project.production_branch||null,domains:project.domains||[],created_on:project.created_on||null,source_type:source.type||null,repo_name:config.repo_name||null,owner:config.owner||null,repo_url:config.repo_name&&config.owner?"https://github.com/"+config.owner+"/"+config.repo_name:null,latest_deployment:items[0]||null,latest_production:items.find(d=>d.environment==="production")||null,latest_preview:items.find(d=>d.environment==="preview")||null,deployments:items,deployment_error:deploymentError};
   }));
-  const allDeployments=shaped.flatMap(p=>p.deployments).sort((a,b)=>new Date(b.created_on||0)-new Date(a.created_on||0));
+  const warnings=shaped.filter(p=>p.deployment_error).map(p=>p.name+": deployment history unavailable — "+p.deployment_error);const allDeployments=shaped.flatMap(p=>p.deployments).sort((a,b)=>new Date(b.created_on||0)-new Date(a.created_on||0));
   const activity=allDeployments.slice(0,30).map(d=>({type:"deployment",title:d.project_name+" · "+d.environment,detail:d.commit_message||((d.branch||"Unknown branch")+" · "+(d.commit_hash||"").slice(0,8)),status:d.status,created_on:d.created_on,url:d.url,branch:d.branch,project_name:d.project_name}));
-  return json({account:{id:accountId,name:account?.name||"Cloudflare account",type:account?.type||null},fetched_at:new Date().toISOString(),projects:shaped,deployments:allDeployments,activity});
+  return json({account:{id:accountId,name:account?.name||"Cloudflare account",type:account?.type||null},fetched_at:new Date().toISOString(),projects:shaped,deployments:allDeployments,activity,warnings});
  }catch(error){return json({error:error.message||"Unable to retrieve Cloudflare Pages data."},502)}
 }
