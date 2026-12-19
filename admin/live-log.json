@@ -1,6 +1,6 @@
 {
   "project": "Alphamoon Control Room",
-  "updated_at": "2026-12-19T12:12:09.939Z",
+  "updated_at": "2026-12-19T12:18:25.385Z",
   "entries": [
     {
       "time": "2026-12-19T00:00:00+05:30",
@@ -37,6 +37,12 @@
       "type": "ui_refinement",
       "author": "ChatGPT",
       "message": "Refined Classic theme palette, spacing, typography and card hierarchy; changed assistant pop-up into a full-height right-side panel. ChatGPT itself still launches externally because iframe embedding is blocked."
+    },
+    {
+      "time": "2026-12-19T12:18:25.385Z",
+      "type": "navigation",
+      "author": "ChatGPT",
+      "message": "Added a Doc Mentor sidebar shortcut in the Alphamoon workspace. It opens https://doc-mentor.pages.dev/ in a new browser tab; no embedded view or data integration."
     }
   ]
 }
