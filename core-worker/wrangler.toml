@@ -1,0 +1,9 @@
+name = "alphamoon-core"
+main = "src/index.js"
+compatibility_date = "2026-12-19"
+workers_dev = true
+[[d1_databases]]
+binding = "ALPHAMOON_DB"
+database_name = "alphamoon-core"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
