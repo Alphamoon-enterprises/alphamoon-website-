@@ -7,5 +7,5 @@ export async function onRequestPost({request,env}) {
  const [userOK,passOK]=await Promise.all([secureEqual(username,env.ADMIN_USERNAME),secureEqual(password,env.ADMIN_PASSWORD)]);
  if(!userOK||!passOK)return json({error:"Username or password is incorrect."},401);
  const token=await makeSession(username,env.ADMIN_SESSION_SECRET);
- return json({ok:true},{status:200,headers:{"set-cookie":`am_admin_session=${token}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=28800`}}.headers);
+ return json({ok:true},200,{"set-cookie":`am_admin_session=${token}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=28800`});
 }
