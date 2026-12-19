@@ -1,6 +1,6 @@
 {
   "project": "Alphamoon Control Room",
-  "updated_at": "2026-12-19T11:59:56.271Z",
+  "updated_at": "2026-12-19T12:01:54.507Z",
   "entries": [
     {
       "time": "2026-12-19T00:00:00+05:30",
@@ -19,6 +19,12 @@
       "type": "fix",
       "author": "ChatGPT",
       "message": "Replaced failed embedded iframe with a compact ChatGPT launch panel and direct secure browser-tab link. Kept dashboard chat-head persistent."
+    },
+    {
+      "time": "2026-12-19T12:01:54.513Z",
+      "type": "product_direction",
+      "author": "Keshu",
+      "message": "Pause Control Room redesign. Reconsider navigation and information architecture later. Current direction to explore: Workspace = monitor live work; Home = dashboard overview. No UI changes approved yet."
     }
   ]
 }
