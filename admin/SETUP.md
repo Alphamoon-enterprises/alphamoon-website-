@@ -1,35 +1,32 @@
-# Alphamoon Control Room — setup
+# Alphamoon Control Room — setup (no billing / no Zero Trust)
 
-The Control Room lives at `/admin/`. It is intentionally not linked from the public navigation and is marked `noindex`. A hidden URL is not authentication: protect both `/admin/*` and `/api/admin/*` with Cloudflare Access before using it with account data.
+The private dashboard is at `/admin/`. Authentication is handled by Pages Functions using a signed, HttpOnly session cookie. No Cloudflare Zero Trust activation or payment method is required for this approach.
 
-## 1. Configure Cloudflare Access
+## Add these under Workers & Pages → alpha-moon → Settings → Variables and Secrets
 
-Create a self-hosted Access application for `alpha-moon.pages.dev/admin/*` and another application (or a matching protected path policy) for `alpha-moon.pages.dev/api/admin/*`. Use the same Access team and an allow policy limited to the admin's identity. Enable Google as an identity provider if desired. Cloudflare Access supplies the login experience; do not implement credentials in browser JavaScript.
+Add all values to the Pages project environment (Production; add Preview too only if you intend to test on preview deployments):
 
-Copy the Access application's AUD tag and your team domain (for example, `your-team.cloudflareaccess.com`).
+| Name | Type | Purpose |
+|---|---|---|
+| `CF_API_TOKEN` | Secret | Existing read-only `dash-alpha-monitor` token |
+| `CF_ACCOUNT_ID` | Text | Alphamoon Cloudflare account ID |
+| `ADMIN_USERNAME` | Secret | Admin login username |
+| `ADMIN_PASSWORD` | Secret | A strong, unique admin password |
+| `ADMIN_SESSION_SECRET` | Secret | Random secret of at least 32 characters |
 
-## 2. Add Pages environment variables
+Do not put any secret in GitHub, frontend code, screenshots, or chat. You may use the username `Admin`; choose a fresh password rather than reusing a password exposed in previous chat context. Generate the session secret with a password manager's random generator.
 
-In Cloudflare Dashboard → Workers & Pages → alpha-moon → Settings → Variables and Secrets, add these as encrypted secrets/variables:
+## Login and API
 
-- `CF_API_TOKEN` — the read-only API token. Never put this in the repository or frontend.
-- `CF_ACCOUNT_ID` — the Alphamoon Cloudflare Account ID.
-- `CF_ACCESS_TEAM_DOMAIN` — team domain only, e.g. `your-team.cloudflareaccess.com`.
-- `CF_ACCESS_AUD` — the AUD tag for the Access application protecting the API route.
+- Login: `POST /api/admin/login`
+- Session check: `GET /api/admin/session`
+- Logout: `POST /api/admin/logout`
+- Cloudflare data: `GET /api/admin/cloudflare`
 
-The API token should have Cloudflare Pages: Read. The Pages function independently verifies the Cloudflare Access JWT before it uses the token.
+The API token remains server-side. The dashboard only requests Pages projects and deployment metadata. It has no deployment, delete, DNS, or account-editing controls.
 
-## 3. Deploy and test
+## Important production hardening
 
-Deploy the Pages project from the main branch. Open `https://alpha-moon.pages.dev/admin/`. After Access authentication, the dashboard requests `/api/admin/cloudflare`. It returns Pages projects, production branch, custom domains, and up to ten recent deployments per project.
+Before putting this on a public URL, add a Cloudflare WAF/rate-limiting rule for `/api/admin/login` to slow repeated password guesses. Use a strong unique password. The session expires after eight hours and uses Secure, HttpOnly, SameSite=Strict cookie flags. This simple login does not provide Google sign-in or multi-factor authentication yet.
 
-If the API returns 401, check Access protection and the team domain/AUD. If it returns 503, check the API token and Account ID secrets. If it returns 502, inspect the Pages Function logs and confirm the token's Pages Read permission.
-
-## Security notes
-
-- The dashboard is read-only. It has no deploy, delete, edit, or DNS actions.
-- Do not share the API token in chat, screenshots, source control, or browser storage.
-- The account token is stored server-side as a Cloudflare secret.
-- The browser never receives the Cloudflare API token.
-- The Access JWT is verified against the team's published signing keys, issuer, expiry, and app AUD.
-- The API route must be covered by Cloudflare Access, not merely the HTML page.
+After adding/changing variables, trigger a new Pages deployment. Open `https://alpha-moon.pages.dev/admin/` and sign in. If login returns 503, check the three admin secrets. If project data returns 503, check `CF_API_TOKEN` and `CF_ACCOUNT_ID`. If data returns 502, inspect Pages Function logs and verify the token's Pages Read permission.
