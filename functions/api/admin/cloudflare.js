@@ -1,6 +1,6 @@
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff"}});
 async function cfGet(path,token){const r=await fetch("https://api.cloudflare.com/client/v4"+path,{headers:{Authorization:"Bearer "+token,Accept:"application/json"}});const b=await r.json().catch(()=>({}));if(!r.ok||b.success===false)throw new Error(b.errors?.[0]?.message||"Cloudflare API request failed ("+r.status+")");return b.result}
-function shapeDeployment(projectName,d){const meta=d.deployment_trigger?.metadata||{},stage=d.latest_stage||{};return {project_name:projectName,id:d.id,environment:d.environment||"unknown",status:stage.status||d.status||"unknown",created_on:d.created_on||null,url:d.url?"https://"+d.url.replace(/^https?:\\/\\//,""):"",branch:meta.branch||null,commit_hash:meta.commit_hash||null,commit_message:meta.commit_message||null}}
+function shapeDeployment(projectName,d){const meta=d.deployment_trigger?.metadata||{},stage=d.latest_stage||{};return {project_name:projectName,id:d.id,environment:d.environment||"unknown",status:stage.status||d.status||"unknown",created_on:d.created_on||null,url:d.url?(d.url.startsWith("http")?d.url:"https://"+d.url):"",branch:meta.branch||null,commit_hash:meta.commit_hash||null,commit_message:meta.commit_message||null}}
 export async function onRequestGet({env}){
  if(!env.CF_API_TOKEN)return json({error:"Missing CF_API_TOKEN. Add the existing read-only token as a Pages Secret."},503);
  try{
