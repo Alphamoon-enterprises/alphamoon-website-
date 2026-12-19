@@ -24,6 +24,26 @@
 - [ ] Connect Alpha-Copilot to a secured AI provider endpoint with server-side secrets and request limits.
 - [ ] Add assistant conversation history.
 
+
+## Phase 3 — Team collaboration and governance
+- [ ] Add a Change Log view that records meaningful Control Room changes with timestamp, actor, action, affected item, and before/after details where appropriate.
+- [ ] Make the Change Log searchable/filterable by date, user, project, and event type; distinguish user actions from automated/system events.
+- [ ] Replace the starter My Tasks checklist with a collaborative task proposal workflow.
+- [ ] Allow any authorised user to suggest a task with a title, context, priority, and optional project link.
+- [ ] Keep new proposals in a Pending Suggestions queue; do not add them to the official To-do list until consensus is reached.
+- [ ] Require approval from every currently authorised team member, including an explicit Mithran approval, before a suggestion becomes an official To-do.
+- [ ] Show each person's approval state and retain the proposal/decision history in the Change Log.
+- [ ] Define how membership changes affect pending votes (for example, freeze the eligible voter list when a proposal is submitted) before implementation.
+- [ ] Add a floating chat-head launcher that opens a compact, dismissible assistant pop-up panel.
+- [ ] Prototype loading ChatGPT inside the panel using a webview/embedded browser, and verify sign-in, cookies, mobile behaviour, and embedding restrictions.
+- [ ] If ChatGPT blocks iframe/webview embedding or the experience is unreliable, use a secured API-powered assistant in the same pop-up instead; never expose API keys in client-side code.
+- [ ] Keep the assistant panel available across Control Room views without obscuring primary navigation or content.
+
+## Collaboration rules
+- A suggestion is not a task until all eligible authorised users have approved it, including Mithran.
+- Record who suggested it, who approved/rejected it, and when; do not silently convert suggestions into tasks.
+- Approved items enter the shared To-do list and receive an owner, status, and due date when assigned.
+
 ## Data notes
 - Build identifier currently displays the deployment commit SHA, not a semantic application version.
 - Project data comes from the read-only Cloudflare Pages Function.
