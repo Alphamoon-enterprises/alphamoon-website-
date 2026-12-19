@@ -1,6 +1,6 @@
 {
   "project": "Alphamoon Control Room",
-  "updated_at": "2026-12-19T12:06:24.425Z",
+  "updated_at": "2026-12-19T12:12:09.939Z",
   "entries": [
     {
       "time": "2026-12-19T00:00:00+05:30",
@@ -31,6 +31,12 @@
       "type": "diagnostics",
       "author": "ChatGPT",
       "message": "Added startup Logcat panel with timestamped UI boot events, Cloudflare API request status and latency, D1 log endpoint status, partial deployment-history warnings, JavaScript errors and unhandled rejections; includes Copy logs and Clear controls. Live endpoints could not be reached from this environment, so runtime API status remains unverified."
+    },
+    {
+      "time": "2026-12-19T12:12:09.943Z",
+      "type": "ui_refinement",
+      "author": "ChatGPT",
+      "message": "Refined Classic theme palette, spacing, typography and card hierarchy; changed assistant pop-up into a full-height right-side panel. ChatGPT itself still launches externally because iframe embedding is blocked."
     }
   ]
 }
