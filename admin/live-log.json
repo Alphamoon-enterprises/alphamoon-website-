@@ -1,6 +1,6 @@
 {
   "project": "Alphamoon Control Room",
-  "updated_at": "2026-12-19T12:38:30.756Z",
+  "updated_at": "2026-12-19T12:42:56.006Z",
   "entries": [
     {
       "time": "2026-12-19T00:00:00+05:30",
@@ -49,6 +49,12 @@
       "type": "workspace_v2",
       "author": "ChatGPT",
       "message": "Started Alphamoon Workspace 2.0 implementation: warm editorial card system, redesigned navigation and placeholder-free brand mark, Crew/Profiles/Accounts/Tools/Clients/Records/Settings sections, shared D1 Records API and migration 0002. Records require CONTROL_ROOM_DB binding and migration before live use; existing Access protection must cover /admin/* and /api/admin/*."
+    },
+    {
+      "time": "2026-12-19T12:42:56.006Z",
+      "type": "architecture",
+      "author": "ChatGPT",
+      "message": "Added a shared Alphamoon Core Worker source foundation, D1 schema for records/crew/suggestions/tasks/clients, Cloudflare Access JWT verification, origin allowlist, role map, and reusable browser SDK for multiple Pages projects. Worker deployment and D1 provisioning are not yet completed; wrangler.toml still requires the real D1 database ID and Access settings."
     }
   ]
 }
