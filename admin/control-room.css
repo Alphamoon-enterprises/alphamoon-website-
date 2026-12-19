@@ -11,3 +11,44 @@
 
 .startup-logcat{margin:0 0 22px;border:1px solid var(--line);background:#171a1d;color:#d8dfdc;font:10px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;overflow:hidden}.startup-logcat header{display:flex;align-items:center;justify-content:space-between;padding:10px 13px;border-bottom:1px solid #343b3d;background:#202629}.startup-logcat header>div:first-child{display:grid;grid-template-columns:auto auto;column-gap:10px;align-items:center}.startup-logcat .eyebrow{color:#b89a74;font:700 8px Manrope;letter-spacing:.14em}.startup-logcat header strong{font:600 11px Manrope;color:#f2eee7}.startup-logcat header small{grid-column:1/-1;color:#91a09a;font-size:9px}.startup-logcat header>div:last-child{display:flex;gap:6px}.startup-logcat button{background:transparent;color:#e5d4b9;border:1px solid #515a58;padding:5px 9px;font:9px Manrope;cursor:pointer}.startup-logcat button:active{background:#3a4542}.startup-logcat #logcat-output{height:164px;overflow:auto;padding:8px 12px}.logcat-line{margin:0 0 3px;white-space:pre-wrap;overflow-wrap:anywhere}.logcat-line .time{color:#89958f}.logcat-line.info{color:#c6d5dc}.logcat-line.ok{color:#a6d6a7}.logcat-line.warn{color:#e5c58e}.logcat-line.error{color:#ff9d91}.logcat-line.debug{color:#a9a5b9}
 @media(max-width:760px){.startup-logcat #logcat-output{height:145px}.startup-logcat header{align-items:flex-start}.startup-logcat header>div:first-child{grid-template-columns:1fr}.startup-logcat header small{grid-column:auto}}
+
+/* Classic theme refinement — scoped so Modern remains unchanged */
+.app-shell:not(.modern){--paper:#f8f4ed;--cream:#eee0ce;--panel:#fffdf9;--soft:#f0e9df;--ink:#211d18;--muted:#766e64;--line:#e2d8ca;--taupe:#94734f;--green:#557b5b}
+.app-shell:not(.modern) body{font-family:"DM Sans",sans-serif}
+.app-shell:not(.modern) .sidebar{background:#f1e4d4;border-color:#e0d2c0;padding:25px 17px 16px}
+.app-shell:not(.modern) .sidebar-brand{height:66px;border-color:#dfd0bd}
+.app-shell:not(.modern) .nav-label{font-size:9px;letter-spacing:.18em;color:#8d765d;padding-top:25px}
+.app-shell:not(.modern) .nav-list{gap:5px}
+.app-shell:not(.modern) .nav-item{font-size:12px;padding:11px 12px;gap:12px;border-radius:2px}
+.app-shell:not(.modern) .nav-item.active{background:#e4d4c0;box-shadow:inset 2px 0 #94734f}
+.app-shell:not(.modern) .main-shell{background:var(--paper)}
+.app-shell:not(.modern) .content{width:min(1120px,calc(100% - 9vw))}
+.app-shell:not(.modern) .hero{padding:54px 0 30px}
+.app-shell:not(.modern) .hero h1,.app-shell:not(.modern) .page-heading h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.045em;line-height:1.08}
+.app-shell:not(.modern) .eyebrow{font:700 9px Manrope,sans-serif;letter-spacing:.19em;color:#8b7258}
+.app-shell:not(.modern) .subtitle{font-size:13px;line-height:1.65;color:#766e64}
+.app-shell:not(.modern) .overview-strip{margin:0 0 46px;border-color:#dcd0c1}
+.app-shell:not(.modern) .overview-strip>div{padding:15px 18px 15px 0;margin:11px 18px 11px 0}
+.app-shell:not(.modern) .overview-strip span,.app-shell:not(.modern) .meta-label,.app-shell:not(.modern) .link-block>span{font:700 8px Manrope,sans-serif;letter-spacing:.15em;color:#8c7b68}
+.app-shell:not(.modern) .overview-strip strong{font:400 26px Georgia,serif;color:#29231d}
+.app-shell:not(.modern) .section-heading{margin-bottom:20px}
+.app-shell:not(.modern) .section-heading h2{font:400 34px/1.15 Georgia,serif;letter-spacing:-.035em}
+.app-shell:not(.modern) .section-note{font-size:11px}
+.app-shell:not(.modern) .project-grid{gap:16px}
+.app-shell:not(.modern) .project-card{padding:21px;background:#fffdf9;border-color:#e1d7ca;box-shadow:0 2px 9px #3b2b1807}
+.app-shell:not(.modern) .project-card:hover{transform:translateY(-2px);border-color:#bda889;box-shadow:0 8px 20px #3b2b180d}
+.app-shell:not(.modern) .project-name{font:400 21px Georgia,serif;letter-spacing:-.02em}
+.app-shell:not(.modern) .updated,.app-shell:not(.modern) .meta-value{font-family:"DM Sans",sans-serif;font-size:10px}
+.app-shell:not(.modern) .card-links{gap:18px;margin:18px 0}
+.app-shell:not(.modern) .card-meta{padding-top:13px;gap:12px}
+.app-shell:not(.modern) .page-heading{padding:52px 0 30px}
+.app-shell:not(.modern) .page-heading h1{font-size:48px}
+.app-shell:not(.modern) .simple-row,.app-shell:not(.modern) .integration-list article{padding:18px 16px;background:#fffdf9}
+.app-shell:not(.modern) .simple-row strong,.app-shell:not(.modern) .integration-list strong{font:400 16px Georgia,serif}
+.app-shell:not(.modern) .refresh,.app-shell:not(.modern) .project-select-label select,.app-shell:not(.modern) .project-select-label input{border-color:#d5c7b5;background:#fffdf9}
+.app-shell:not(.modern) .refresh:hover{background:#eee3d5}
+.app-shell:not(.modern) .footer{margin-top:58px;padding-top:19px;color:#8c7b68}
+.app-shell:not(.modern) .assistant-popover{position:fixed;inset:0 0 0 auto;width:min(440px,94vw);height:100dvh;max-height:none;border:0;border-left:1px solid #d9cdbd;box-shadow:-18px 0 55px #20170f20;z-index:59}
+.app-shell:not(.modern) .assistant-launcher-content{min-height:0;height:100%;background:linear-gradient(180deg,#f4eadc 0%,#fffdf9 58%)}
+.app-shell:not(.modern) .chat-head{right:18px;bottom:20px;width:48px;height:48px;border-radius:2px;background:#94734f;font-size:22px}
+@media(max-width:760px){.app-shell:not(.modern) .content{width:calc(100% - 34px)}.app-shell:not(.modern) .hero{padding:34px 0 22px}.app-shell:not(.modern) .overview-strip{margin-bottom:32px}.app-shell:not(.modern) .overview-strip>div{padding:11px 9px 11px 0;margin:7px 9px 7px 0}.app-shell:not(.modern) .project-grid{gap:12px}.app-shell:not(.modern) .project-card{padding:16px}.app-shell:not(.modern) .page-heading{padding:34px 0 22px}.app-shell:not(.modern) .page-heading h1{font-size:40px}}
