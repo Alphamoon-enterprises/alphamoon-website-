@@ -15,6 +15,7 @@ function render(){
  $("#all-project-grid").innerHTML=all.map(card).join("")||'<div class="empty-note">No matching projects.</div>';
  $("#website-list").innerHTML=state.projects.map(p=>'<article class="simple-row"><div><b>'+esc(p.name)+'</b><small>Production · '+esc(p.latest_production?.status||"No production deployment")+' · Preview · '+esc(p.latest_preview?.status||"No preview")+'</small></div><div>'+link(productionUrl(p),"Open production")+'<br>'+link(p.latest_preview?.url,"Open preview")+'</div></article>').join("")||'<div class="empty-note">No Pages projects found.</div>';
  $("#repository-list").innerHTML=state.projects.map(p=>'<article class="simple-row"><div><b>'+esc(p.name)+'</b><small>Branch · '+esc(p.latest_deployment?.branch||p.production_branch||"Not reported")+'</small></div><div>'+link(p.repo_url,p.owner&&p.repo_name?p.owner+"/"+p.repo_name:"Repository unavailable")+'</div></article>').join("")||'<div class="empty-note">No source repositories returned.</div>';
+ renderChangeLog();
 }
 function showView(view){const el=$("#view-"+view);if(!el)return;state.view=view;document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v===el));document.querySelectorAll(".nav-item[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===view));closeSidebar();}
 function closeSidebar(){$("#sidebar").classList.remove("open");$("#sidebar-backdrop").hidden=true}
@@ -41,6 +42,17 @@ function answer(q){const s=q.toLowerCase(),recent=recentProjects();if(!state.pro
 function sendChat(q){if(!q.trim())return;addMessage(q,"user");addMessage(answer(q),"assistant")}
 $("#chat-form").addEventListener("submit",e=>{e.preventDefault();sendChat($("#chat-input").value);$("#chat-input").value=""});
 document.querySelectorAll("[data-prompt]").forEach(b=>b.addEventListener("click",()=>sendChat(b.dataset.prompt)));
+
+const suggestionsKey="am-control-room-suggestions";
+function getSuggestions(){try{return JSON.parse(localStorage.getItem(suggestionsKey)||"[]")}catch(_){return []}}
+function renderSuggestions(){const items=getSuggestions();$("#suggestion-count").textContent=items.length;$("#suggestion-list").innerHTML=items.map(x=>'<article class="suggestion-card"><strong>'+esc(x.title)+'</strong><p>'+esc(x.context||"No additional context.")+'</p><small>Suggested by this browser · '+esc(fmt(x.created_at))+' · Awaiting shared team review</small></article>').join("")||'<p class="empty-note">No suggestions yet. Add the first idea.</p>'}
+$("#suggestion-form").addEventListener("submit",e=>{e.preventDefault();const title=$("#suggestion-title").value.trim();if(!title)return;const items=getSuggestions();items.unshift({id:Date.now(),title,context:$("#suggestion-context").value.trim(),created_at:new Date().toISOString()});localStorage.setItem(suggestionsKey,JSON.stringify(items));$("#suggestion-form").reset();renderSuggestions();});
+function renderChangeLog(){const events=state.projects.flatMap(p=>(p.deployments||[]).map(d=>({kind:"deployment",date:d.created_on,title:p.name+" · "+(d.environment||"deployment"),detail:(d.commit_message||d.branch||"Deployment update")+" · "+(d.commit_hash||"").slice(0,8),url:d.url}))).sort((a,b)=>new Date(b.date||0)-new Date(a.date||0));const filter=$("#changelog-filter").value;const list=events.filter(x=>filter==="all"||filter===x.kind);$("#changelog-summary").textContent=list.length+" deployment events · latest first";$("#changelog-list").innerHTML=list.map(x=>'<article class="changelog-item"><time class="changelog-date">'+esc(fmt(x.date))+'</time><i class="changelog-dot"></i><div><strong>'+esc(x.title)+'</strong><p>'+esc(x.detail)+'</p>'+(x.url?'<a href="'+esc(safeUrl(x.url))+'" target="_blank" rel="noopener">Open deployment ↗</a>':"")+'</div></article>').join("")||'<p class="empty-note">No matching activity yet.</p>'}
+$("#changelog-filter").addEventListener("change",renderChangeLog);
+$("#chat-head").addEventListener("click",()=>{const p=$("#assistant-popover"),open=!p.classList.contains("open");p.classList.toggle("open",open);p.setAttribute("aria-hidden",String(!open));$("#chat-head").setAttribute("aria-label",open?"Close ChatGPT assistant":"Open ChatGPT assistant")});
+$("#assistant-close").addEventListener("click",()=>{$("#assistant-popover").classList.remove("open");$("#assistant-popover").setAttribute("aria-hidden","true")});
+
 applyPrefs();
+renderSuggestions();
 $("#task-list").innerHTML = '<label class="task-row"><input type="checkbox">Add authentication before exposing private workspace metadata</label><label class="task-row"><input type="checkbox">Connect Alpha-Copilot to a secured AI provider</label><label class="task-row"><input type="checkbox">Persist appearance settings across devices</label><label class="task-row"><input type="checkbox">Add project-specific deployment history</label><label class="task-row"><input type="checkbox">Read semantic app versions from project manifests</label>';
 showView("overview");load();
