@@ -1,0 +1,9 @@
+CREATE TABLE IF NOT EXISTS core_records(id INTEGER PRIMARY KEY AUTOINCREMENT,message TEXT NOT NULL,author_email TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT(strftime('%Y-%m-%dT%H:%M:%fZ','now')));
+CREATE TABLE IF NOT EXISTS core_crew(id INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT NOT NULL,details TEXT NOT NULL DEFAULT '',created_by TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT(strftime('%Y-%m-%dT%H:%M:%fZ','now')));
+CREATE TABLE IF NOT EXISTS core_suggestions(id INTEGER PRIMARY KEY AUTOINCREMENT,title TEXT NOT NULL,description TEXT NOT NULL DEFAULT '',author_email TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'pending',created_at TEXT NOT NULL DEFAULT(strftime('%Y-%m-%dT%H:%M:%fZ','now')));
+CREATE TABLE IF NOT EXISTS core_suggestion_votes(suggestion_id INTEGER NOT NULL REFERENCES core_suggestions(id) ON DELETE CASCADE,actor_email TEXT NOT NULL,decision TEXT NOT NULL CHECK(decision IN('approve','reject')),created_at TEXT NOT NULL DEFAULT(strftime('%Y-%m-%dT%H:%M:%fZ','now')),PRIMARY KEY(suggestion_id,actor_email));
+CREATE TABLE IF NOT EXISTS core_tasks(id INTEGER PRIMARY KEY AUTOINCREMENT,title TEXT NOT NULL,description TEXT NOT NULL DEFAULT '',source_suggestion_id INTEGER UNIQUE REFERENCES core_suggestions(id),status TEXT NOT NULL DEFAULT 'todo',created_by TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT(strftime('%Y-%m-%dT%H:%M:%fZ','now')));
+CREATE TABLE IF NOT EXISTS core_clients(id INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT NOT NULL,details TEXT NOT NULL DEFAULT '',created_by TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT(strftime('%Y-%m-%dT%H:%M:%fZ','now')));
+CREATE INDEX IF NOT EXISTS idx_core_records_created ON core_records(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_core_suggestions_status ON core_suggestions(status,created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_core_tasks_status ON core_tasks(status,created_at DESC);
